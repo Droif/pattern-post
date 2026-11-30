@@ -528,7 +528,7 @@ const DEFAULTS = {
   ],
   stickerColor: "#e3141b", tabColor1: "#8e3e8c", tabColor2: "#c99a1e", bodyItalic: true,
   headline: "เรือสปีดโบ๊ท\nเรือนำเที่ยว", sub: "ทุกที ทุกท่า\nไม่ต้องเสียเวลามากรอกถังถึงปั๊ม\nไม่ต้องเสียกำลังคน\nเราดูแลจบ รายงานทุกขั้นตอน\nน้ำมันคุณภาพจากคลังแบรนด์",
-  cta: "ทักแชทสั่งเลย", badge: "-50%", footer: "LINE @yourshop · โทร 08x-xxx-xxxx",
+  cta: "ทักแชทสั่งเลย", badge: "", footer: "LINE @yourshop · โทร 08x-xxx-xxxx",
   caption: "🔥 โปรเปิดร้าน ลดทั้งร้าน 50%\nเฉพาะ 1–7 ธ.ค. นี้เท่านั้น ส่งฟรีทั่วไทย\n\n📩 ทักแชทสั่งได้เลย\n#โปรโมชั่น #ลดราคา",
   fontHead: "Kanit", fontBody: "Prompt", headWeight: "800", headScale: 1, bodyScale: 1, align: "left",
   primary: "#1f3fbf", accent: "#ffcf2e", textColor: "#ffffff", overlay: 0.55, shadow: 0.5,
@@ -542,6 +542,7 @@ const store = {
 };
 
 let S = Object.assign({}, DEFAULTS, store.get("pp.draft5") || {});
+if (S.badge === "-50%") S.badge = ""; // old sample badge
 let items = [];      // { name, img, zoom, fx, fy, headline, sub, badge, sample }
 let active = 0;
 let logoImg = null;
