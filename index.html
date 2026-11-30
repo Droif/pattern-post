@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern Post</title>
+<meta name="description" content="ทำโพสต์โฆษณาจากรูปตามแพทเทิร์นแบรนด์ ปรับฟอนต์ไทย สี โลโก้ พาดหัว แคปชั่น ดาวน์โหลดได้ทันที">
+<meta property="og:title" content="Pattern Post">
+<meta property="og:description" content="โยนรูป แล้วได้โพสต์โฆษณาตามแพทเทิร์นแบรนด์">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232f4bd8%22/%3E%3Crect x=%2214%22 y=%2214%22 width=%2236%22 height=%2236%22 rx=%224%22 fill=%22%23fff%22/%3E%3Crect x=%2214%22 y=%2236%22 width=%2236%22 height=%2214%22 fill=%22%23ffcf2e%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;700&family=Athiti:wght@400;700&family=Bai+Jamjuree:wght@400;600;700&family=Chakra+Petch:wght@400;700&family=Charm:wght@400;700&family=Chonburi&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Itim&family=K2D:wght@400;800&family=Kanit:wght@300;400;600;700;800;900&family=Mitr:wght@400;600&family=Noto+Sans+Thai:wght@300;400;600;700;800;900&family=Pattaya&family=Pridi:wght@400;700&family=Prompt:wght@300;400;600;700;800;900&family=Sarabun:wght@400;700&family=Sriracha&family=Trirong:wght@400;700&display=swap">
+<style>
+/* Layout: two-pane workbench — control rail on the left, live proof on a cutting-mat surface on the right */
+:root {
+  --bg: #eef0f4;
+  --panel: #ffffff;
+  --mat: #dfe3ea;
+  --line: #d3d8e1;
+  --fg: #1b2130;
+  --muted: #5d6679;
+  --accent: #2f4bd8;
+  --accent-ink: #ffffff;
+  --danger: #c2341f;
+  --font-ui: "IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+  --font-head: "Bai Jamjuree", "IBM Plex Sans Thai", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141822; --panel: #1c2130; --mat: #10131b; --line: #2c3346;
+    --fg: #e7eaf2; --muted: #9aa3b8; --accent: #7d92ff; --accent-ink: #0d1020; --danger: #ff7a63;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141822; --panel: #1c2130; --mat: #10131b; --line: #2c3346;
+  --fg: #e7eaf2; --muted: #9aa3b8; --accent: #7d92ff; --accent-ink: #0d1020; --danger: #ff7a63;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-ui); }
+header.top {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-bottom: 1px solid var(--line); background: var(--panel);
+}
+header.top h1 { font: 700 20px/1.2 var(--font-head); margin: 0; letter-spacing: .01em; }
+header.top .tag { color: var(--muted); font-size: 13px; }
+header.top .spacer { flex: 1; }
+.btn {
+  font: 600 14px/1 var(--font-ui); border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  padding: 10px 14px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.small { padding: 7px 10px; font-size: 13px; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main {
+  display: grid; grid-template-columns: 380px minmax(0, 1fr); min-height: calc(100% - 60px);
+}
+aside.rail {
+  background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; max-height: calc(100vh - 60px);
+  padding-block: 8px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px;
+}
+details { border-bottom: 1px solid var(--line); padding-block: 4px; }
+summary {
+  cursor: pointer; list-style: none; padding: 12px 0; font: 700 15px/1.3 var(--font-head);
+  display: flex; justify-content: space-between; align-items: center;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 18px; }
+details[open] summary::after { content: "–"; }
+.sec { display: grid; gap: 12px; padding-bottom: 16px; }
+label.f { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+label.f > span { display: flex; justify-content: space-between; }
+label.f output { color: var(--fg); font-variant-numeric: tabular-nums; }
+input[type=text], textarea, select {
+  font: 15px/1.4 var(--font-ui); color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 10px; width: 100%;
+}
+textarea { resize: vertical; min-height: 64px; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=color] { width: 100%; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 3px; cursor: pointer; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 600 13px/1 var(--font-ui); border: 0; background: var(--bg); color: var(--muted); padding: 9px 4px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.drop {
+  border: 2px dashed var(--line); border-radius: 12px; padding: 18px; text-align: center; color: var(--muted);
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+.drop strong { color: var(--fg); display: block; font-family: var(--font-head); font-size: 16px; }
+.drop.over, body.dragging .drop { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.tpls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tpl { border: 2px solid var(--line); border-radius: 10px; padding: 4px; background: var(--bg); cursor: pointer; display: grid; gap: 4px; color: var(--fg); font: 600 12px/1.2 var(--font-ui); }
+.tpl canvas { width: 100%; height: auto; border-radius: 6px; display: block; }
+.tpl.on { border-color: var(--accent); }
+.layers { display: flex; flex-wrap: wrap; gap: 8px; }
+.layers button { width: 64px; height: 64px; border: 2px solid var(--line); border-radius: 8px; padding: 4px; cursor: pointer;
+  background: repeating-conic-gradient(var(--line) 0 25%, var(--bg) 0 50%) 0 0 / 12px 12px; }
+.layers button.on { border-color: var(--accent); }
+.layers img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+section.stage {
+  background: var(--mat);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding-block: 24px; padding-left: 24px; padding-right: max(24px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0;
+}
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.toolbar .meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+#preview {
+  max-width: 100%; max-height: calc(100vh - 260px); width: auto; height: auto;
+  box-shadow: 0 12px 40px rgba(16, 22, 40, .25); background: #fff; display: block;
+}
+.strip { display: flex; gap: 10px; overflow-x: auto; max-width: 100%; padding: 4px 4px 8px; }
+.thumb { position: relative; flex: 0 0 auto; border: 2px solid transparent; border-radius: 8px; padding: 2px; cursor: pointer; background: var(--panel); }
+.thumb.on { border-color: var(--accent); }
+.thumb canvas { display: block; height: 96px; width: auto; border-radius: 5px; }
+.thumb .x {
+  position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--panel); color: var(--danger); font: 700 14px/1 var(--font-ui); cursor: pointer;
+}
+.thumb .sample { position: absolute; left: 6px; bottom: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.toast.show { opacity: 1; }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+  aside.rail { max-height: none; border-right: 0; padding-right: max(16px, env(safe-area-inset-right, 0px)); order: 2; }
+  section.stage { order: 1; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  #preview { max-height: 70vh; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Pattern Post</h1>
+  <span class="tag">โยนรูป → ได้โพสต์โฆษณาตามแพทเทิร์นแบรนด์</span>
+  <span class="spacer"></span>
+  <button class="btn" id="dlOne" type="button">ดาวน์โหลดรูปนี้</button>
+  <button class="btn primary" id="dlAll" type="button">ดาวน์โหลดทั้งหมด</button>
+</header>
+
+<main>
+  <aside class="rail">
+    <details open>
+      <summary>รูปภาพ</summary>
+      <div class="sec">
+        <div class="drop" id="drop" tabindex="0" role="button">
+          <strong>ลากรูปมาวางตรงนี้</strong>
+          หรือคลิกเลือกไฟล์ · วาง (⌘V) ได้ · หลายรูปพร้อมกันได้
+        </div>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+        <p class="hint">ทุกรูปใช้แพทเทิร์นเดียวกัน กด "ดาวน์โหลดทั้งหมด" ได้ครบทุกรูปในครั้งเดียว</p>
+      </div>
+    </details>
+
+    <details open>
+      <summary>ขนาดและแพทเทิร์น</summary>
+      <div class="sec">
+        <label class="f"><span>ขนาดโพสต์</span>
+          <select id="size" data-k="size">
+            <option value="auto">ตามรูปอัตโนมัติ (4:3 หรือ 3:4)</option>
+            <option value="1440x1080">แนวนอน 4:3 · 1440×1080</option>
+            <option value="1080x1440">แนวตั้ง 3:4 · 1080×1440</option>
+            <option value="1080x1080">โพสต์จัตุรัส 1080×1080</option>
+            <option value="1080x1350">โพสต์แนวตั้ง 4:5 · 1080×1350</option>
+            <option value="1080x1920">สตอรี่ / รีลส์ 1080×1920</option>
+            <option value="1200x628">แอดแนวนอน / ลิงก์ 1200×628</option>
+          </select>
+        </label>
+        <div class="tpls" id="tpls"></div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>ข้อความบนภาพ</summary>
+      <div class="sec">
+        <label class="f"><span>พาดหัว</span><textarea id="headline" data-k="headline" rows="2"></textarea></label>
+        <label class="f"><span>ข้อความรอง</span><textarea id="sub" data-k="sub" rows="2"></textarea></label>
+        <div class="row">
+          <label class="f"><span>ปุ่ม / CTA</span><input type="text" id="cta" data-k="cta"></label>
+          <label class="f"><span>ป้ายโปร</span><input type="text" id="badge" data-k="badge"></label>
+        </div>
+        <label class="f"><span>บรรทัดท้าย (ช่องทางติดต่อ)</span><input type="text" id="footer" data-k="footer"></label>
+        <p class="hint">เว้นช่องไหนว่าง ส่วนนั้นจะไม่แสดง · ขึ้นบรรทัดใหม่ในพาดหัวได้ด้วย Enter</p>
+      </div>
+    </details>
+
+    <details open>
+      <summary>สไตล์ตัวอักษรแต่ละส่วน</summary>
+      <div class="sec">
+        <label class="f"><span>ส่วนที่จะแต่ง (หรือคลิกข้อความบนภาพ)</span><select id="styleSel"></select></label>
+        <div class="row">
+          <label class="f"><span>สีอักษร</span><input type="color" id="stColor"></label>
+          <label class="f"><span>ความหนา</span>
+            <select id="stWeight"><option value="">ตามค่าเริ่มต้น</option><option value="300">บาง</option><option value="400">ปกติ</option><option value="600">ค่อนข้างหนา</option><option value="700">หนา</option><option value="800">หนามาก</option><option value="900">หนาพิเศษ</option></select>
+          </label>
+        </div>
+        <div><span class="hint">ตัวเอียง</span>
+          <div class="seg" id="stItalic" style="margin-top:5px">
+            <button type="button" data-v="">ค่าเริ่มต้น</button><button type="button" data-v="off">ตรง</button><button type="button" data-v="on">เอียง</button>
+          </div>
+        </div>
+        <div class="row">
+          <label class="f"><span>ขอบอักษร <output id="o_stStrokeW"></output></span><input type="range" id="stStrokeW" min="0" max="16" step="0.5"></label>
+          <label class="f"><span>สีขอบ</span><input type="color" id="stStrokeColor"></label>
+        </div>
+        <label class="f"><span>เงา <output id="o_stShadow"></output></span><input type="range" id="stShadow" min="0" max="1" step="0.05"></label>
+        <div><span class="hint">พื้นหลังอักษร</span>
+          <div class="seg" id="stBg" style="margin-top:5px">
+            <button type="button" data-v="none">ไม่มี</button><button type="button" data-v="solid">ทึบ</button><button type="button" data-v="glass">โปร่ง</button>
+          </div>
+        </div>
+        <div class="row">
+          <label class="f"><span>สีพื้นหลัง</span><input type="color" id="stBgColor"></label>
+          <label class="f"><span>ความทึบ (แบบโปร่ง) <output id="o_stBgAlpha"></output></span><input type="range" id="stBgAlpha" min="0.1" max="0.9" step="0.05"></label>
+        </div>
+        <div class="row">
+          <button class="btn small" type="button" id="stReset">คืนสไตล์ส่วนนี้</button>
+          <button class="btn small" type="button" id="stCopy">ใช้สไตล์นี้กับทุกส่วน</button>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>ตัวอักษร</summary>
+      <div class="sec">
+        <div class="row">
+          <label class="f"><span>ฟอนต์พาดหัว</span><select id="fontHead" data-k="fontHead"></select></label>
+          <label class="f"><span>ฟอนต์เนื้อหา</span><select id="fontBody" data-k="fontBody"></select></label>
+        </div>
+        <label class="f"><span>ความหนาพาดหัว</span>
+          <select id="headWeight" data-k="headWeight">
+            <option value="400">ปกติ</option><option value="700">หนา</option><option value="800">หนามาก</option>
+          </select>
+        </label>
+        <label class="f"><span>ขนาดพาดหัว <output id="o_headScale"></output></span><input type="range" id="headScale" data-k="headScale" min="0.5" max="1.8" step="0.05"></label>
+        <label class="f"><span>ขนาดข้อความรอง <output id="o_bodyScale"></output></span><input type="range" id="bodyScale" data-k="bodyScale" min="0.6" max="1.6" step="0.05"></label>
+        <div><span class="hint">จัดแนวข้อความ</span>
+          <div class="seg" id="alignSeg" style="margin-top:5px">
+            <button type="button" data-align="left">ชิดซ้าย</button>
+            <button type="button" data-align="center">กึ่งกลาง</button>
+            <button type="button" data-align="right">ชิดขวา</button>
+          </div>
+        </div>
+        <div><span class="hint">ตำแหน่งข้อความ (แพทเทิร์น "บนรูป")</span>
+          <div class="seg" id="posSeg" style="margin-top:5px">
+            <button type="button" data-tp="top">บน</button>
+            <button type="button" data-tp="middle">กลาง</button>
+            <button type="button" data-tp="bottom">ล่าง</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>สีและสไตล์</summary>
+      <div class="sec">
+        <div class="row3">
+          <label class="f"><span>สีแบรนด์</span><input type="color" id="primary" data-k="primary"></label>
+          <label class="f"><span>สีเน้น</span><input type="color" id="accent" data-k="accent"></label>
+          <label class="f"><span>สีตัวอักษร</span><input type="color" id="textColor" data-k="textColor"></label>
+        </div>
+        <label class="f"><span>ความเข้มเงาทับรูป <output id="o_overlay"></output></span><input type="range" id="overlay" data-k="overlay" min="0" max="0.9" step="0.05"></label>
+        <label class="f"><span>เงาตัวอักษร (ช่วยให้อ่านง่ายบนรูป) <output id="o_shadow"></output></span><input type="range" id="shadow" data-k="shadow" min="0" max="1" step="0.05"></label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>รูปซ้อน (PNG / สติกเกอร์)</summary>
+      <div class="sec">
+        <button class="btn small primary" type="button" id="layerAdd">+ เพิ่มรูปซ้อน</button>
+        <input type="file" id="layerFile" accept="image/*" multiple hidden>
+        <p class="hint">ใช้ PNG พื้นใสจะได้ภาพตัดขอบสวย · เพิ่มแล้วลากย้าย ลากมุมเพื่อย่อขยาย หรือหมุนล้อเมาส์บนภาพได้เลย · กด Delete เพื่อลบรูปที่เลือก</p>
+        <div class="layers" id="layerList"></div>
+        <div class="sec" id="layerCtl" hidden>
+          <label class="f"><span>หมุน <output id="o_lRot"></output></span><input type="range" id="lRot" min="-180" max="180" step="1"></label>
+          <label class="f"><span>ความทึบ <output id="o_lOp"></output></span><input type="range" id="lOp" min="0.1" max="1" step="0.05"></label>
+          <label class="check"><input type="checkbox" id="lFlip"> พลิกซ้าย–ขวา</label>
+          <div><span class="hint">ลำดับชั้น</span>
+            <div class="seg" id="lBehind" style="margin-top:5px">
+              <button type="button" data-v="0">อยู่หน้าข้อความ</button><button type="button" data-v="1">อยู่หลังข้อความ</button>
+            </div>
+          </div>
+          <div class="row3">
+            <button class="btn small" type="button" id="lUp">เลื่อนชั้นขึ้น</button>
+            <button class="btn small" type="button" id="lDup">ทำซ้ำ</button>
+            <button class="btn small" type="button" id="lDel">ลบรูปนี้</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>โลโก้</summary>
+      <div class="sec">
+        <div class="row">
+          <button class="btn small" type="button" id="logoBtn">อัปโหลดโลโก้</button>
+          <button class="btn small" type="button" id="logoClear">เอาโลโก้ออก</button>
+        </div>
+        <input type="file" id="logoFile" accept="image/*" hidden>
+        <div><span class="hint">ตำแหน่ง</span>
+          <div class="seg" id="logoSeg" style="margin-top:5px">
+            <button type="button" data-pos="tl">บนซ้าย</button>
+            <button type="button" data-pos="tr">บนขวา</button>
+            <button type="button" data-pos="bl">ล่างซ้าย</button>
+            <button type="button" data-pos="br">ล่างขวา</button>
+          </div>
+        </div>
+        <label class="f"><span>ขนาดโลโก้ <output id="o_logoSize"></output></span><input type="range" id="logoSize" data-k="logoSize" min="0.06" max="0.4" step="0.01"></label>
+        <label class="check"><input type="checkbox" id="logoPlate" data-k="logoPlate"> รองพื้นขาวหลังโลโก้</label>
+        <p class="hint">ใช้ PNG พื้นใสจะสวยที่สุด ป้ายโปรจะย้ายไปมุมตรงข้ามโลโก้ให้อัตโนมัติ</p>
+      </div>
+    </details>
+
+    <details open>
+      <summary>องค์ประกอบโปสเตอร์</summary>
+      <div class="sec">
+        <p class="hint">ใช้กับแพทเทิร์น "โปสเตอร์" · พาดหัวใหญ่ใช้ช่อง "พาดหัว" · รายการบรรยายใช้ช่อง "ข้อความรอง" (1 บรรทัดต่อ 1 ข้อ)</p>
+        <label class="f"><span>แถบหัวบน · บรรทัดเล็ก</span><input type="text" id="tabTop1" data-k="tabTop1"></label>
+        <label class="f"><span>แถบหัวบน · บรรทัดใหญ่</span><input type="text" id="tabTop2" data-k="tabTop2"></label>
+        <div class="row">
+          <label class="f"><span>มุมขวา · ใหญ่</span><input type="text" id="side1" data-k="side1"></label>
+          <label class="f"><span>มุมขวา · เล็ก</span><input type="text" id="side2" data-k="side2"></label>
+        </div>
+        <div class="row">
+          <label class="f"><span>สติกเกอร์เอียง</span><input type="text" id="sticker1" data-k="sticker1"></label>
+          <label class="f"><span>สติกเกอร์ · บรรทัดรอง</span><input type="text" id="sticker2" data-k="sticker2"></label>
+        </div>
+        <label class="f"><span>ข้อความนำเหนือพาดหัว</span><input type="text" id="lead" data-k="lead"></label>
+        <label class="check"><input type="checkbox" id="bodyItalic" data-k="bodyItalic"> รายการบรรยายเป็นตัวเอียง</label>
+        <div class="row3">
+          <label class="f"><span>สีสติกเกอร์</span><input type="color" id="stickerColor" data-k="stickerColor"></label>
+          <label class="f"><span>สีหัว บรรทัดเล็ก</span><input type="color" id="tabColor1" data-k="tabColor1"></label>
+          <label class="f"><span>สีหัว บรรทัดใหญ่</span><input type="color" id="tabColor2" data-k="tabColor2"></label>
+        </div>
+        <label class="f"><span>ข้อความเหนือแถบโลโก้ล่าง</span><input type="text" id="partnerLabel" data-k="partnerLabel"></label>
+        <div class="row">
+          <button class="btn small" type="button" id="partnerBtn">เพิ่มโลโก้พาร์ทเนอร์</button>
+          <button class="btn small" type="button" id="partnerClear">ล้างโลโก้พาร์ทเนอร์</button>
+        </div>
+        <input type="file" id="partnerFile" accept="image/*" multiple hidden>
+        <p class="hint" id="partnerCount"></p>
+      </div>
+    </details>
+
+    <details open>
+      <summary>ตำแหน่งและขนาด</summary>
+      <div class="sec">
+        <p class="hint">คลิกข้อความ โลโก้ หรือป้ายบนภาพเพื่อเลือก · ลากเพื่อย้าย · ลากจุดสี่เหลี่ยมมุมขวาล่างหรือหมุนล้อเมาส์เพื่อย่อ/ขยาย · ลากที่ว่างเพื่อเลื่อนรูป</p>
+        <label class="f"><span>ส่วนที่จะปรับ</span><select id="partSel"></select></label>
+        <label class="f"><span>ซ้าย – ขวา <output id="o_px"></output></span><input type="range" id="partX" min="-0.6" max="0.6" step="0.005"></label>
+        <label class="f"><span>บน – ล่าง <output id="o_py"></output></span><input type="range" id="partY" min="-0.6" max="0.6" step="0.005"></label>
+        <label class="f"><span>ขนาด <output id="o_ps"></output></span><input type="range" id="partS" min="0.25" max="3" step="0.01"></label>
+        <div class="row">
+          <button class="btn small" type="button" id="partReset">คืนค่าส่วนนี้</button>
+          <button class="btn small" type="button" id="partResetAll">คืนค่าทั้งหมด</button>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>รูปที่เลือก</summary>
+      <div class="sec">
+        <label class="f"><span>ซูม <output id="o_zoom"></output></span><input type="range" id="zoom" data-img="zoom" min="1" max="3" step="0.02"></label>
+        <label class="f"><span>เลื่อนซ้าย–ขวา</span><input type="range" id="fx" data-img="fx" min="0" max="1" step="0.01"></label>
+        <label class="f"><span>เลื่อนบน–ล่าง</span><input type="range" id="fy" data-img="fy" min="0" max="1" step="0.01"></label>
+        <label class="f"><span>พาดหัวเฉพาะรูปนี้</span><input type="text" id="ovHeadline" data-ov="headline" placeholder="ว่างไว้ = ใช้พาดหัวหลัก"></label>
+        <div class="row">
+          <label class="f"><span>ข้อความรองเฉพาะรูป</span><input type="text" id="ovSub" data-ov="sub" placeholder="ใช้ของหลัก"></label>
+          <label class="f"><span>ป้ายโปรเฉพาะรูป</span><input type="text" id="ovBadge" data-ov="badge" placeholder="ใช้ของหลัก"></label>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>แคปชั่นโพสต์</summary>
+      <div class="sec">
+        <label class="f"><span>ข้อความที่จะโพสต์คู่กับรูป <output id="capCount"></output></span><textarea id="caption" data-k="caption" rows="6"></textarea></label>
+        <button class="btn small" type="button" id="copyCap">คัดลอกแคปชั่น</button>
+      </div>
+    </details>
+
+    <details>
+      <summary>ชุดแบรนด์ (Preset)</summary>
+      <div class="sec">
+        <label class="f"><span>ชุดที่บันทึกไว้</span><select id="presetSel"></select></label>
+        <div class="row">
+          <button class="btn small" type="button" id="presetLoad">ใช้ชุดนี้</button>
+          <button class="btn small" type="button" id="presetDel">ลบชุดนี้</button>
+        </div>
+        <label class="f"><span>ชื่อชุดใหม่</span><input type="text" id="presetName" placeholder="เช่น ร้านกาแฟ - โปรเดือน"></label>
+        <button class="btn small primary" type="button" id="presetSave">บันทึกสไตล์ปัจจุบันเป็นชุดใหม่</button>
+        <div class="row">
+          <button class="btn small" type="button" id="exportJson">ส่งออกไฟล์ .json</button>
+          <button class="btn small" type="button" id="importJson">นำเข้าไฟล์ .json</button>
+        </div>
+        <input type="file" id="jsonFile" accept="application/json,.json" hidden>
+        <p class="hint">ชุดแบรนด์เก็บฟอนต์ สี โลโก้ แพทเทิร์น และข้อความไว้ในเบราว์เซอร์นี้ ส่งออกเป็นไฟล์เพื่อใช้เครื่องอื่นได้</p>
+      </div>
+    </details>
+  </aside>
+
+  <section class="stage">
+    <div class="toolbar">
+      <span class="meta" id="meta"></span>
+      <div class="seg" id="fmtSeg">
+        <button type="button" data-fmt="png">PNG</button>
+        <button type="button" data-fmt="jpg">JPG</button>
+      </div>
+    </div>
+    <canvas id="preview" width="1080" height="1350"></canvas>
+    <div class="strip" id="strip"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const FONTS = ["Kanit","Prompt","Mitr","Noto Sans Thai","IBM Plex Sans Thai","Bai Jamjuree","Chakra Petch","Anuphan","K2D","Athiti","Sarabun","Pridi","Trirong","Chonburi","Itim","Sriracha","Charm","Pattaya"];
+const TEMPLATES = [
+  { id: "poster", name: "โปสเตอร์" },
+  { id: "photo", name: "บนรูป" },
+  { id: "band", name: "แถบล่าง" },
+  { id: "fade", name: "ไล่เงา" },
+  { id: "frame", name: "กรอบแบรนด์" },
+  { id: "split", name: "แบ่งช่อง" },
+  { id: "center", name: "พาดหัวกลาง" },
+  { id: "sticker", name: "สติกเกอร์" },
+];
+const DEFAULTS = {
+  size: "auto", template: "poster", textPos: "bottom",
+  tabTop1: "บริการเติมน้ำมันถึงที่ เพื่อธุรกิจของคุณโดยเฉพาะ", tabTop2: "Delivery Exclusive Service",
+  side1: "พร้อมดูแล", side2: "เรื่องน้ำมัน", sticker1: "เติมน้ำมันถึงที่", sticker2: "Fuel Delivery",
+  lead: "เติมน้ำมันถึงที่", partnerLabel: "ใช้น้ำมันจากคลังแบรนด์ชั้นนำ", partners: [], layers: [],
+  stickerColor: "#e3141b", tabColor1: "#8e3e8c", tabColor2: "#c99a1e", bodyItalic: true,
+  headline: "เรือสปีดโบ๊ท\nเรือนำเที่ยว", sub: "ทุกที ทุกท่า\nไม่ต้องเสียเวลามากรอกถังถึงปั๊ม\nไม่ต้องเสียกำลังคน\nเราดูแลจบ รายงานทุกขั้นตอน\nน้ำมันคุณภาพจากคลังแบรนด์",
+  cta: "ทักแชทสั่งเลย", badge: "-50%", footer: "LINE @yourshop · โทร 08x-xxx-xxxx",
+  caption: "🔥 โปรเปิดร้าน ลดทั้งร้าน 50%\nเฉพาะ 1–7 ธ.ค. นี้เท่านั้น ส่งฟรีทั่วไทย\n\n📩 ทักแชทสั่งได้เลย\n#โปรโมชั่น #ลดราคา",
+  fontHead: "Kanit", fontBody: "Prompt", headWeight: "800", headScale: 1, bodyScale: 1, align: "left",
+  primary: "#1f3fbf", accent: "#ffcf2e", textColor: "#ffffff", overlay: 0.55, shadow: 0.5,
+  off: {}, scl: {}, sty: {}, logo: null, logoPos: "tr", logoSize: 0.16, logoPlate: false, format: "png",
+};
+const SAVE_KEYS = Object.keys(DEFAULTS);
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+
+let S = Object.assign({}, DEFAULTS, store.get("pp.draft3") || {});
+let items = [];      // { name, img, zoom, fx, fy, headline, sub, badge, sample }
+let active = 0;
+let logoImg = null;
+let partnerImgs = [];
+let layerImgs = {};   // layer id -> Image
+/* text element offsets (fraction of canvas size) + hit boxes recorded on the preview render */
+const PARTS = { head: "พาดหัว", sub: "ข้อความรอง / รายการ", lead: "ข้อความนำ (โปสเตอร์)", cta: "ปุ่ม CTA", footer: "บรรทัดท้าย", main: "ข้อความหลักทั้งชุด (ย้ายพร้อมกัน)", tab: "แถบหัวบน", side: "ข้อความมุมขวา", sticker: "สติกเกอร์เอียง", partner: "แถบโลโก้ล่าง", logo: "โลโก้", badge: "ป้ายโปร" };
+let CUR = { W: 1080, H: 1440, rec: false }, hits = [];
+const offOf = (k) => (S.off && S.off[k]) || { x: 0, y: 0 };
+function setOff(k, x, y) { S.off = { ...(S.off || {}), [k]: { x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 } }; }
+const sclOf = (k) => (S.scl && S.scl[k]) || 1;
+function setScl(k, v) { S.scl = { ...(S.scl || {}), [k]: Math.round(Math.min(4, Math.max(.25, v)) * 100) / 100 }; }
+/* translate by the part's offset, then scale it around (ax, ay) */
+function part(ctx, k, ax, ay) {
+  const o = offOf(k), sc = sclOf(k); ctx.save(); ctx.translate(o.x * CUR.W, o.y * CUR.H);
+  if (ax != null && sc !== 1) { ctx.translate(ax, ay); ctx.scale(sc, sc); ctx.translate(-ax, -ay); }
+  return o;
+}
+function hit(k, x, y, w, h, also = [], ax = x + w / 2, ay = y + h / 2) {
+  if (!CUR.rec) return;
+  let ox = 0, oy = 0; for (const q of [k, ...also]) { const v = offOf(q); ox += v.x; oy += v.y; }
+  const sc = sclOf(k);
+  x = ax + (x - ax) * sc; y = ay + (y - ay) * sc; w *= sc; h *= sc;
+  ox *= CUR.W; oy *= CUR.H;
+  hits.push({ k, x: x + ox, y: y + oy, w, h, ax: ax + ox, ay: ay + oy });
+}
+/* per-part text style: color, weight, italic, outline, shadow, background box */
+const STYLEABLE = { head: "พาดหัว", sub: "ข้อความรอง / รายการ", lead: "ข้อความนำ (โปสเตอร์)", footer: "บรรทัดท้าย", side: "ข้อความมุมขวา", sticker: "สติกเกอร์เอียง", partner: "ข้อความเหนือแถบโลโก้" };
+const styOf = (k) => (S.sty && S.sty[k]) || {};
+const wt = (k, d) => styOf(k).weight || d;
+function shadowFor(ctx, amt, s) {
+  if (amt > 0) { ctx.shadowColor = `rgba(0,0,0,${(.25 + amt * .5).toFixed(2)})`; ctx.shadowBlur = (4 + amt * 18) * s; ctx.shadowOffsetY = (1 + amt * 3) * s; }
+  else ctx.shadowColor = "transparent";
+}
+/* draw one line (middle baseline) with the part's style; o: { fs, color, italic, skew, stroke:{w,color}, shadow, alpha } */
+function styledText(ctx, k, text, x, y, o = {}) {
+  const st = styOf(k), s = CUR.s || 1, fs = o.fs || 40 * s, al = ctx.textAlign;
+  const italic = st.italic ? st.italic === "on" : !!o.italic, sk = italic ? (o.skew || .2) : 0;
+  const sw = st.strokeW != null ? +st.strokeW : (o.stroke ? o.stroke.w : 0);
+  const sc = st.strokeColor || (o.stroke ? o.stroke.color : "#000000");
+  const shadow = st.shadow != null ? +st.shadow : o.shadow;
+  const fill = st.color || o.color || ctx.fillStyle;
+  ctx.save();
+  if (st.bg && st.bg !== "none" && text.trim()) {
+    const tw = ctx.measureText(text).width, px = fs * .32, py = fs * .14;
+    const bx = (al === "center" ? x - tw / 2 : al === "right" ? x - tw : x) - px - (sk ? fs * sk * .2 : 0);
+    ctx.shadowColor = "transparent";
+    ctx.fillStyle = st.bg === "solid" ? (st.bgColor || "#000000") : rgba(st.bgColor || "#000000", st.bgAlpha ?? .45);
+    rr(ctx, bx, y - fs * .62 - py, tw + px * 2 + (sk ? fs * sk * .4 : 0), fs * 1.24 + py * 2, fs * .16); ctx.fill();
+  }
+  if (shadow != null) shadowFor(ctx, shadow, s);
+  ctx.translate(x, y); if (sk) ctx.transform(1, 0, -sk, 1, 0, 0);
+  ctx.globalAlpha = o.alpha || 1;
+  if (sw > 0) { ctx.lineJoin = "round"; ctx.strokeStyle = sc; ctx.lineWidth = sw * 2 * s; ctx.strokeText(text, 0, 0); ctx.shadowColor = "transparent"; }
+  ctx.fillStyle = fill; ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+const boxX = (al, ax, w) => al === "center" ? ax - w / 2 : al === "right" ? ax - w : ax;
+
+/* ---------- helpers ---------- */
+const seg = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter("th", { granularity: "word" }) : null;
+const tokens = (str) => seg ? Array.from(seg.segment(str), (x) => x.segment) : Array.from(str);
+const fontStr = (fam, w, px) => `${w} ${px}px "${fam}", "Noto Sans Thai", sans-serif`;
+function hexRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map((c) => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const rgba = (h, a) => { const [r, g, b] = hexRgb(h); return `rgba(${r},${g},${b},${a})`; };
+function lum(h) { const [r, g, b] = hexRgb(h).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }
+const readable = (h) => lum(h) > 0.45 ? "#111418" : "#ffffff";
+function mix(h1, h2, t) { const a = hexRgb(h1), b = hexRgb(h2); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
+const txt = (k, it) => (it && it[k] && it[k].trim()) ? it[k] : S[k];
+
+function wrap(ctx, text, maxW) {
+  const out = [];
+  for (const para of String(text).split("\n")) {
+    if (!para.trim()) { if (out.length) out.push(""); continue; }
+    let line = "";
+    for (const t of tokens(para)) {
+      const test = line + t;
+      if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+      if (line.trim()) { out.push(line.trimEnd()); line = t.trimStart(); }
+      else line = t;
+      while (ctx.measureText(line).width > maxW && line.length > 1) { // token wider than box → break by char
+        let i = line.length - 1;
+        while (i > 1 && ctx.measureText(line.slice(0, i)).width > maxW) i--;
+        out.push(line.slice(0, i)); line = line.slice(i);
+      }
+    }
+    if (line.trim()) out.push(line.trimEnd());
+  }
+  return out;
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+
+function cover(ctx, it, x, y, w, h, r = 0) {
+  ctx.save();
+  if (r) { rr(ctx, x, y, w, h, r); ctx.clip(); } else { ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); }
+  if (it && it.img) {
+    const iw = it.img.naturalWidth || it.img.width, ih = it.img.naturalHeight || it.img.height;
+    const sc = Math.max(w / iw, h / ih) * (it.zoom || 1);
+    const dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(it.img, x - (dw - w) * (it.fx ?? .5), y - (dh - h) * (it.fy ?? .5), dw, dh);
+  } else { ctx.fillStyle = "#9aa3b8"; ctx.fillRect(x, y, w, h); }
+  ctx.restore();
+  if (it === CUR.item && !CUR.behindDone) { CUR.behindDone = true; drawLayers(ctx, true); } // "behind text" layers sit right on the photo
+}
+/* overlay images (PNG stickers). Base: centred, 35% of width; position/size come from the shared offset/scale maps (key L:id) */
+function drawLayers(ctx, behind) {
+  const { W, H } = CUR;
+  for (const L of S.layers || []) {
+    if (!!L.behind !== behind) continue;
+    const im = layerImgs[L.id]; if (!im) continue;
+    const k = "L:" + L.id, w = W * .35, h = w * im.naturalHeight / im.naturalWidth, cx = W / 2, cy = H / 2;
+    hit(k, cx - w / 2, cy - h / 2, w, h);
+    ctx.save(); ctx.shadowColor = "transparent"; part(ctx, k, cx, cy);
+    ctx.translate(cx, cy); ctx.rotate((L.rot || 0) * Math.PI / 180); if (L.flip) ctx.scale(-1, 1);
+    ctx.globalAlpha = L.opacity ?? 1;
+    ctx.drawImage(im, -w / 2, -h / 2, w, h);
+    ctx.restore(); ctx.restore();
+  }
+}
+
+/* text stack: headline, sub, cta, footer. returns height; draws when draw=true */
+function stack(ctx, it, o, draw) {
+  if (draw) { part(ctx, "main"); const h = stack(ctx, it, o, false); hit("main", o.x, o.y, o.w, h); stackDraw(ctx, it, o); ctx.restore(); return h; }
+  return stackDraw(ctx, it, o, false);
+}
+function stackDraw(ctx, it, o, draw = true) {
+  const s = o.s, al = o.align;
+  const hs = 84 * s * S.headScale, bs = 38 * s * S.bodyScale;
+  const ax = al === "center" ? o.x + o.w / 2 : al === "right" ? o.x + o.w : o.x;
+  let y = o.y;
+  ctx.textAlign = al; ctx.textBaseline = "middle";
+  const blocks = [];
+  const H = txt("headline", it), SUB = txt("sub", it);
+  if (H.trim()) blocks.push({ t: "text", text: H, font: fontStr(S.fontHead, wt("head", S.headWeight), hs), fs: hs, k: "head", lh: hs * 1.22, color: o.color, box: o.headBox, boxFg: o.headBoxFg });
+  if (SUB.trim()) blocks.push({ t: "text", text: SUB, font: fontStr(S.fontBody, wt("sub", 400), bs), fs: bs, k: "sub", lh: bs * 1.45, color: o.color, gap: 14 * s, box: o.subBox, boxFg: o.subBoxFg });
+  if (S.cta.trim()) blocks.push({ t: "cta", k: "cta", gap: 30 * s });
+  if (S.footer.trim()) blocks.push({ t: "text", text: S.footer, font: fontStr(S.fontBody, wt("footer", 400), 28 * s * S.bodyScale), fs: 28 * s * S.bodyScale, k: "footer", lh: 28 * s * S.bodyScale * 1.4, color: o.color, alpha: .85, gap: 22 * s });
+  for (const b of blocks) {
+    if (b.gap) y += b.gap;
+    const y0 = y;
+    if (b.t === "text") {
+      ctx.font = b.font;
+      const padX = b.box ? 18 * s : 0;
+      const lines = wrap(ctx, b.text, o.w - padX * 2);
+      if (draw) {
+        const mw = Math.max(...lines.map((l) => ctx.measureText(l).width)) + padX * 2, bh = lines.length * (b.lh + (b.box ? 6 * s : 0)), bx = boxX(al, ax, mw);
+        hit(b.k, bx, y0, mw, bh, ["main"]); part(ctx, b.k, bx + mw / 2, y0 + bh / 2);
+      }
+      for (const ln of lines) {
+        if (draw) {
+          if (b.box && ln && !(styOf(b.k).bg && styOf(b.k).bg !== "none")) {
+            const tw = ctx.measureText(ln).width, bw = tw + padX * 2;
+            const bx = al === "center" ? ax - bw / 2 : al === "right" ? ax - bw : ax;
+            ctx.save(); ctx.shadowColor = "transparent"; ctx.fillStyle = b.box; ctx.fillRect(bx, y + b.lh * .04, bw, b.lh * .92); ctx.restore();
+            ctx.fillStyle = b.boxFg;
+            ctx.fillText(ln, bx + (al === "center" ? bw / 2 : al === "right" ? bw - padX : padX), y + b.lh / 2);
+          } else {
+            styledText(ctx, b.k, ln, ax, y + b.lh / 2, { fs: b.fs, color: b.box ? b.boxFg : b.color, alpha: b.alpha });
+          }
+        }
+        y += b.lh + (b.box ? 6 * s : 0);
+      }
+    } else {
+      const fs = 34 * s * S.bodyScale; ctx.font = fontStr(S.fontBody, 700, fs);
+      const tw = ctx.measureText(S.cta).width, ph = fs * 2, pw = Math.min(tw + fs * 2.2, o.w);
+      const px = al === "center" ? ax - pw / 2 : al === "right" ? ax - pw : ax;
+      if (draw) { hit("cta", px, y, pw, ph, ["main"]); part(ctx, "cta", px + pw / 2, y + ph / 2); }
+      if (draw) {
+        ctx.save(); ctx.shadowColor = "transparent";
+        ctx.fillStyle = o.ctaBg; rr(ctx, px, y, pw, ph, ph / 2); ctx.fill();
+        ctx.fillStyle = o.ctaFg; ctx.textAlign = "center"; ctx.fillText(S.cta, px + pw / 2, y + ph / 2 + fs * .04);
+        ctx.restore(); ctx.textAlign = al;
+      }
+      y += ph;
+    }
+    if (draw) ctx.restore();
+  }
+  return y - o.y;
+}
+
+function starburst(ctx, cx, cy, r, n = 18) {
+  ctx.beginPath();
+  for (let i = 0; i < n * 2; i++) {
+    const a = (Math.PI * i) / n - Math.PI / 2, rad = i % 2 ? r * .86 : r;
+    ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+  }
+  ctx.closePath();
+}
+function drawBadge(ctx, it, W, H, s, pad, big, forceLeft) {
+  const text = txt("badge", it); if (!text.trim()) return;
+  const r = (big ? 150 : 112) * s;
+  // landscape split: keep the badge on the photo half; drop it to the bottom if the logo holds the top-left
+  const left = forceLeft || (logoImg && S.logoPos === "tr");
+  const cx = left ? pad + r * .9 : W - pad - r * .9;
+  const cy = forceLeft && logoImg && S.logoPos === "tl" ? H - pad - r * .9 : pad + r * .9;
+  hit("badge", cx - r, cy - r, r * 2, r * 2); part(ctx, "badge", cx, cy);
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 6 * s;
+  ctx.fillStyle = S.accent; starburst(ctx, cx, cy, r); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.14);
+  let fs = r * .62; ctx.font = fontStr(S.fontHead, 800, fs);
+  while (ctx.measureText(text).width > r * 1.45 && fs > 10) { fs -= 2; ctx.font = fontStr(S.fontHead, 800, fs); }
+  ctx.fillStyle = readable(S.accent); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, 0, fs * .04);
+  ctx.restore(); ctx.restore();
+}
+function drawLogo(ctx, W, H, s, pad) {
+  if (!logoImg) return;
+  let lw = W * S.logoSize, lh = lw * logoImg.naturalHeight / logoImg.naturalWidth;
+  if (lh > H * .22) { lh = H * .22; lw = lh * logoImg.naturalWidth / logoImg.naturalHeight; }
+  const m = pad * .75, p = S.logoPlate ? 14 * s : 0;
+  const x = S.logoPos[1] === "l" ? m + p : W - m - p - lw;
+  const y = S.logoPos[0] === "t" ? m + p : H - m - p - lh;
+  hit("logo", x - p, y - p, lw + p * 2, lh + p * 2); part(ctx, "logo", x + lw / 2, y + lh / 2);
+  if (S.logoPlate) { ctx.fillStyle = "#ffffff"; rr(ctx, x - p, y - p, lw + p * 2, lh + p * 2, 14 * s); ctx.fill(); }
+  ctx.drawImage(logoImg, x, y, lw, lh);
+  ctx.restore();
+}
+
+function fitSize(fam, w, px, text, maxW, ctx) {
+  ctx.font = fontStr(fam, w, px);
+  while (px > 8 && ctx.measureText(text).width > maxW) { px -= 1; ctx.font = fontStr(fam, w, px); }
+  return px;
+}
+function skewText(ctx, text, x, y, k, stroke) {
+  ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, -k, 1, 0, 0);
+  if (stroke) ctx.strokeText(text, 0, 0);
+  ctx.fillText(text, 0, 0); ctx.restore();
+}
+/* magazine-style poster: top tab, side note, tilted sticker, big headline bottom-left, partner-logo tab */
+function renderPoster(ctx, W, H, it, s, pad, useShadow) {
+  cover(ctx, it, 0, 0, W, H);
+  ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  const t1 = S.tabTop1.trim(), t2 = S.tabTop2.trim();
+  // top tab
+  part(ctx, "tab", W / 2, 0);
+  if (t1 || t2) {
+    const maxW = W - pad * 3;
+    const f1 = t1 ? fitSize(S.fontBody, 700, 27 * s, t1, maxW, ctx) : 0; const w1 = t1 ? ctx.measureText(t1).width : 0;
+    const f2 = t2 ? fitSize(S.fontHead, 800, 56 * s, t2, maxW, ctx) : 0; const w2 = t2 ? ctx.measureText(t2).width : 0;
+    const tw = Math.max(w1, w2) + 76 * s, th = (t1 ? f1 * 1.6 : 0) + (t2 ? f2 * 1.3 : 0) + 34 * s, tx = (W - tw) / 2;
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.2)"; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 4 * s;
+    ctx.fillStyle = "#ffffff"; rr(ctx, tx, -40 * s, tw, th + 40 * s, 34 * s); ctx.fill(); ctx.restore();
+    ctx.textAlign = "center"; let y = 17 * s;
+    if (t1) { ctx.font = fontStr(S.fontBody, 700, f1); const g = ctx.createLinearGradient(W / 2 - w1 / 2, 0, W / 2 + w1 / 2, 0);
+      g.addColorStop(0, S.tabColor1); g.addColorStop(1, mix(S.tabColor1, S.primary, .6)); ctx.fillStyle = g; ctx.fillText(t1, W / 2, y + f1 * .8); y += f1 * 1.6; }
+    if (t2) { ctx.font = fontStr(S.fontHead, 800, f2); const g = ctx.createLinearGradient(0, y, 0, y + f2 * 1.2);
+      g.addColorStop(0, mix(S.tabColor2, "#ffffff", .35)); g.addColorStop(.55, S.tabColor2); g.addColorStop(1, mix(S.tabColor2, "#000000", .3));
+      ctx.fillStyle = g; ctx.fillText(t2, W / 2, y + f2 * .65); }
+    hit("tab", tx, 0, tw, th, [], W / 2, 0);
+  }
+  ctx.restore();
+  // side note (right)
+  const sy = H * .19;
+  part(ctx, "side", W - pad, sy); useShadow(true); ctx.fillStyle = S.textColor; ctx.textAlign = "right";
+  if (S.side1.trim()) { const f = fitSize(S.fontHead, wt("side", 800), 58 * s, S.side1, W * .45, ctx); styledText(ctx, "side", S.side1, W - pad, sy, { fs: f }); }
+  if (S.side2.trim()) { const f = fitSize(S.fontBody, wt("side", 700), 30 * s, S.side2, W * .45, ctx); styledText(ctx, "side", S.side2, W - pad, sy + 54 * s, { fs: f }); }
+  if (S.side1.trim() || S.side2.trim()) hit("side", W - pad - W * .45, sy - 40 * s, W * .45, 120 * s, [], W - pad, sy);
+  ctx.restore();
+  // tilted sticker
+  if (S.sticker1.trim()) {
+    part(ctx, "sticker", pad * 1.6, H * .25);
+    ctx.save(); ctx.translate(pad * 1.6, H * .25); ctx.rotate(-0.12);
+    const fs = fitSize(S.fontHead, wt("sticker", 800), 78 * s, S.sticker1, W * .52, ctx), sw = ctx.measureText(S.sticker1).width;
+    ctx.textAlign = "left";
+    styledText(ctx, "sticker", S.sticker1, 0, 0, { fs, color: S.stickerColor, italic: true, skew: .12, stroke: { w: fs * .12 / s, color: "#ffffff" }, shadow: .7 });
+    if (S.sticker2.trim()) {
+      ctx.font = fontStr(S.fontHead, 700, fs * .52); ctx.textAlign = "right";
+      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 8 * s; ctx.shadowOffsetY = 3 * s;
+      ctx.strokeStyle = "#16181d"; ctx.lineWidth = fs * .09; ctx.fillStyle = "#ffffff";
+      skewText(ctx, S.sticker2, sw, fs * .82, .18, true);
+    }
+    ctx.restore(); ctx.restore();
+    hit("sticker", pad * 1.6 - 20 * s, H * .25 - fs * .9, sw + 40 * s, fs * 2.4, [], pad * 1.6, H * .25);
+  }
+  // partner logos tab (bottom)
+  let bottom = H;
+  part(ctx, "partner", W / 2, H); const pTop0 = bottom;
+  if (partnerImgs.length) {
+    let lh = 60 * s; const gap = 40 * s, px = 46 * s;
+    const ws = partnerImgs.map((im) => lh * im.naturalWidth / im.naturalHeight);
+    let inner = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1);
+    const k = Math.min(1, (W - pad * 2 - px * 2) / inner); lh *= k; inner *= k;
+    const tw = inner + px * 2, th = lh + 52 * s, tx = (W - tw) / 2, ty = H - th;
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.2)"; ctx.shadowBlur = 18 * s;
+    ctx.fillStyle = "#ffffff"; rr(ctx, tx, ty, tw, th + 40 * s, 34 * s); ctx.fill(); ctx.restore();
+    let x = tx + px;
+    partnerImgs.forEach((im, i) => { const w = ws[i] * k; ctx.drawImage(im, x, ty + (th - lh) / 2, w, lh); x += w + gap * k; });
+    bottom = ty;
+  }
+  useShadow(true); ctx.fillStyle = S.textColor;
+  if (S.partnerLabel.trim()) {
+    ctx.textAlign = "center"; const f = fitSize(S.fontBody, wt("partner", 700), 26 * s, S.partnerLabel, W - pad * 2, ctx);
+    styledText(ctx, "partner", S.partnerLabel, W / 2, bottom - 30 * s, { fs: f }); bottom -= 60 * s;
+  }
+  if (bottom < pTop0) hit("partner", pad, bottom, W - pad * 2, H - bottom, [], W / 2, H);
+  ctx.restore();
+  // main block bottom-left: lead, headline, body
+  const al = S.align, w = W - pad * 2, ax = al === "center" ? W / 2 : al === "right" ? W - pad : pad;
+  const lead = S.lead, head = txt("headline", it), body = txt("sub", it);
+  const hs = 116 * s * S.headScale, bs = 32 * s * S.bodyScale, ls = 36 * s * S.bodyScale;
+  const parts = [];
+  if (lead.trim()) { ctx.font = fontStr(S.fontBody, wt("lead", 700), ls); parts.push({ fs: ls, k: "lead", font: ctx.font, lines: wrap(ctx, lead, w), lh: ls * 1.35, gap: 0 }); }
+  if (head.trim()) { ctx.font = fontStr(S.fontHead, wt("head", S.headWeight), hs); parts.push({ fs: hs, k: "head", font: ctx.font, lines: wrap(ctx, head, w), lh: hs * 1.08, gap: 6 * s }); }
+  if (body.trim()) { ctx.font = fontStr(S.fontBody, wt("sub", 400), bs); parts.push({ fs: bs, k: "sub", font: ctx.font, lines: wrap(ctx, body, w - 30 * s), lh: bs * 1.38, gap: 22 * s, body: true }); }
+  let total = 0; for (const p of parts) total += p.gap + p.lines.length * p.lh;
+  let y = bottom - pad * .7 - total;
+  if (total) hit("main", pad, y, w, total);
+  part(ctx, "main"); useShadow(true); ctx.fillStyle = S.textColor;
+  ctx.textAlign = al;
+  for (const p of parts) {
+    y += p.gap; ctx.font = p.font;
+    const mw = Math.max(...p.lines.map((l) => ctx.measureText(l).width)) + (p.body ? 40 * s : 0);
+    const pbx = boxX(al, ax, mw), pbh = p.lines.length * p.lh;
+    hit(p.k, pbx, y, mw, pbh, ["main"]);
+    part(ctx, p.k, pbx + mw / 2, y + pbh / 2);
+    for (const ln of p.lines) {
+      styledText(ctx, p.k, ln, ax + (p.body && al === "left" ? 22 * s : 0), y + p.lh / 2, { fs: p.fs, italic: p.body && S.bodyItalic });
+      y += p.lh;
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  ctx.shadowColor = "transparent";
+}
+
+function render(ctx, W, H, it, tpl = S.template, rec = false) {
+  CUR = { W, H, rec, s: Math.min(W / 1080, Math.sqrt(W * H) / 1080), item: it, behindDone: false }; if (rec) hits = [];
+  const s = Math.min(W / 1080, Math.sqrt(W * H) / 1080), pad = 64 * s;
+  ctx.save(); ctx.clearRect(0, 0, W, H);
+  const base = { s, align: S.align, color: S.textColor, ctaBg: S.accent, ctaFg: readable(S.accent) };
+  const shade = mix(S.primary, "#000000", .7);
+  const sh = Number(S.shadow) || 0;
+  const useShadow = (on) => { if (on && sh > 0) { ctx.shadowColor = `rgba(0,0,0,${(.25 + sh * .5).toFixed(2)})`; ctx.shadowBlur = (4 + sh * 18) * s; ctx.shadowOffsetY = (1 + sh * 3) * s; } else ctx.shadowColor = "transparent"; };
+  let big = false;
+  switch (tpl) {
+    case "poster": { renderPoster(ctx, W, H, it, s, pad, useShadow); break; }
+    case "photo": {
+      cover(ctx, it, 0, 0, W, H);
+      const o = { ...base, x: pad, y: 0, w: W - pad * 2 };
+      const h = stack(ctx, it, o, false);
+      const top = pad + (logoImg && S.logoPos[0] === "t" ? H * .12 : 0);
+      const y = S.textPos === "top" ? top : S.textPos === "middle" ? (H - h) / 2 : H - pad - h;
+      useShadow(true); stack(ctx, it, { ...o, y }, true);
+      break;
+    }
+    case "band": {
+      cover(ctx, it, 0, 0, W, H);
+      const o = { ...base, x: pad, y: 0, w: W - pad * 2 };
+      const bh = stack(ctx, it, o, false) + pad * 2;
+      ctx.fillStyle = S.primary; ctx.fillRect(0, H - bh, W, bh);
+      ctx.fillStyle = S.accent; ctx.fillRect(0, H - bh, W, 12 * s);
+      stack(ctx, it, { ...o, y: H - bh + pad + 6 * s }, true);
+      break;
+    }
+    case "fade": {
+      cover(ctx, it, 0, 0, W, H);
+      const o = { ...base, x: pad, y: 0, w: W - pad * 2 };
+      const h = stack(ctx, it, o, false), y = H - pad - h;
+      const g = ctx.createLinearGradient(0, Math.max(0, y - H * .3), 0, H);
+      g.addColorStop(0, rgba(shade, 0)); g.addColorStop(.55, rgba(shade, S.overlay * .85)); g.addColorStop(1, rgba(shade, Math.min(1, S.overlay + .3)));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      useShadow(true); stack(ctx, it, { ...o, y }, true);
+      break;
+    }
+    case "frame": {
+      ctx.fillStyle = S.primary; ctx.fillRect(0, 0, W, H);
+      const b = pad * .7, o = { ...base, x: pad, y: 0, w: W - pad * 2 };
+      const h = stack(ctx, it, o, false);
+      const ih = Math.max(H * .4, H - b - h - pad * 2);
+      cover(ctx, it, b, b, W - b * 2, ih, 28 * s);
+      ctx.strokeStyle = S.accent; ctx.lineWidth = 6 * s; rr(ctx, b, b, W - b * 2, ih, 28 * s); ctx.stroke();
+      stack(ctx, it, { ...o, y: b + ih + pad * .85 }, true);
+      break;
+    }
+    case "split": {
+      if (W > H * 1.2) {
+        const iw = W * .52; cover(ctx, it, 0, 0, iw, H);
+        ctx.fillStyle = S.primary; ctx.fillRect(iw, 0, W - iw, H);
+        ctx.fillStyle = S.accent; ctx.fillRect(iw, 0, 12 * s, H);
+        const o = { ...base, x: iw + pad, y: 0, w: W - iw - pad * 2 };
+        const h = stack(ctx, it, o, false); stack(ctx, it, { ...o, y: (H - h) / 2 }, true);
+      } else {
+        const o = { ...base, x: pad, y: 0, w: W - pad * 2 };
+        const th = stack(ctx, it, o, false) + pad * 2, ih = Math.max(H * .45, H - th);
+        cover(ctx, it, 0, 0, W, ih);
+        ctx.fillStyle = S.primary; ctx.fillRect(0, ih, W, H - ih);
+        ctx.fillStyle = S.accent;
+        ctx.beginPath(); ctx.moveTo(0, ih); ctx.lineTo(W * .38, ih); ctx.lineTo(W * .38 - 24 * s, ih + 18 * s); ctx.lineTo(0, ih + 18 * s); ctx.fill();
+        stack(ctx, it, { ...o, y: ih + (H - ih - th + pad * 2) / 2 }, true);
+      }
+      break;
+    }
+    case "center": {
+      cover(ctx, it, 0, 0, W, H);
+      ctx.fillStyle = rgba(shade, S.overlay); ctx.fillRect(0, 0, W, H);
+      const o = { ...base, align: "center", x: pad * 1.3, y: 0, w: W - pad * 2.6 };
+      const h = stack(ctx, it, o, false), y = (H - h) / 2;
+      ctx.fillStyle = S.accent; ctx.fillRect(W / 2 - 50 * s, y - 40 * s, 100 * s, 8 * s);
+      useShadow(true); stack(ctx, it, { ...o, y }, true);
+      break;
+    }
+    case "sticker": {
+      big = true;
+      cover(ctx, it, 0, 0, W, H);
+      const g = ctx.createLinearGradient(0, H * .5, 0, H);
+      g.addColorStop(0, rgba(shade, 0)); g.addColorStop(1, rgba(shade, S.overlay * .7));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const o = { ...base, x: pad, y: 0, w: W - pad * 2, headBox: S.primary, headBoxFg: S.textColor, subBox: "#ffffff", subBoxFg: "#15181f" };
+      const h = stack(ctx, it, o, false);
+      useShadow(false);
+      ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-0.025); ctx.translate(-W / 2, -H / 2);
+      stack(ctx, it, { ...o, y: H - pad - h }, true);
+      ctx.restore();
+      break;
+    }
+  }
+  ctx.shadowColor = "transparent";
+  if (tpl !== "poster") drawBadge(ctx, it, W, H, s, pad, big, tpl === "split" && W > H * 1.2);
+  drawLogo(ctx, W, H, s, pad);
+  if (!CUR.behindDone) { CUR.behindDone = true; drawLayers(ctx, true); }
+  drawLayers(ctx, false);
+  ctx.restore();
+}
+
+/* ---------- drawing pipeline ---------- */
+const dims = (it) => {
+  if (S.size !== "auto") return S.size.split("x").map(Number);
+  const im = it && it.img; if (!im) return [1080, 1440];
+  return (im.naturalWidth || im.width) >= (im.naturalHeight || im.height) ? [1440, 1080] : [1080, 1440];
+};
+async function ensureFonts() {
+  try {
+    await Promise.all([
+      document.fonts.load(fontStr(S.fontHead, S.headWeight, 40), "กขค ABC"),
+      document.fonts.load(fontStr(S.fontHead, 800, 40), "กขค -50%"),
+      document.fonts.load(fontStr(S.fontBody, 400, 40), "กขค ABC"),
+      document.fonts.load(fontStr(S.fontBody, 700, 40), "กขค ABC"),
+      ...Object.values(S.sty || {}).filter((st) => st.weight).flatMap((st) => [S.fontHead, S.fontBody].map((f) => document.fonts.load(fontStr(f, st.weight, 40), "กขค ABC"))),
+    ]);
+  } catch {}
+}
+let raf = 0, thumbT = 0, drawSeq = 0;
+function schedule(thumbs = true) {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(async () => {
+    const seq = ++drawSeq; await ensureFonts(); if (seq !== drawSeq) return;
+    const [W, H] = dims(items[active]), c = $("preview");
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    render(c.getContext("2d"), W, H, items[active], S.template, true);
+    drawSelection(c);
+    $("meta").textContent = `${W}×${H} px · รูป ${items.length ? active + 1 : 0}/${items.length}`;
+  });
+  if (thumbs) { clearTimeout(thumbT); thumbT = setTimeout(drawThumbs, 250); }
+  store.set("pp.draft3", Object.fromEntries(SAVE_KEYS.map((k) => [k, S[k]])));
+}
+function smallCanvas(h, it, tpl) {
+  const [W, H] = dims(it), k = h / H, c = document.createElement("canvas");
+  c.width = Math.round(W * k * 2); c.height = Math.round(h * 2);
+  const ctx = c.getContext("2d"); ctx.scale(k * 2, k * 2); render(ctx, W, H, it, tpl);
+  return c;
+}
+async function drawThumbs() {
+  await ensureFonts();
+  const tp = $("tpls"); tp.innerHTML = "";
+  for (const t of TEMPLATES) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "tpl" + (S.template === t.id ? " on" : "");
+    b.append(smallCanvas(110, items[active], t.id), t.name);
+    b.onclick = () => { S.template = t.id; schedule(); };
+    tp.append(b);
+  }
+  const st = $("strip"); st.innerHTML = "";
+  items.forEach((it, i) => {
+    const d = document.createElement("div"); d.className = "thumb" + (i === active ? " on" : ""); d.title = it.name;
+    d.append(smallCanvas(96, it));
+    if (it.sample) { const t = document.createElement("span"); t.className = "sample"; t.textContent = "รูปตัวอย่าง"; d.append(t); }
+    const x = document.createElement("button"); x.className = "x"; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "ลบรูป " + it.name);
+    x.onclick = (e) => { e.stopPropagation(); items.splice(i, 1); active = Math.min(active, Math.max(0, items.length - 1)); syncImgControls(); schedule(); };
+    d.onclick = () => { active = i; syncImgControls(); schedule(); };
+    d.append(x); st.append(d);
+  });
+}
+
+/* ---------- images in ---------- */
+function loadImage(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+async function addFiles(files) {
+  const list = Array.from(files).filter((f) => f.type.startsWith("image/"));
+  if (!list.length) return;
+  items = items.filter((i) => !i.sample);
+  const start = items.length;
+  for (const f of list) {
+    try {
+      const im = await loadImage(URL.createObjectURL(f));
+      items.push({ name: f.name, img: im, zoom: 1, fx: .5, fy: .5, headline: "", sub: "", badge: "" });
+    } catch { toast("เปิดไฟล์ " + f.name + " ไม่ได้"); }
+  }
+  active = Math.min(start, items.length - 1);
+  syncImgControls(); schedule(); toast(`เพิ่ม ${list.length} รูปแล้ว`);
+}
+function sampleImage() {
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 1600; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 1200, 1500); g.addColorStop(0, "#f6d7b8"); g.addColorStop(1, "#c98a5c");
+  x.fillStyle = g; x.fillRect(0, 0, 1200, 1500);
+  x.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(Math.random() * 1200, Math.random() * 1500, 40 + Math.random() * 160, 0, 7); x.fill(); }
+  // a simple cup of coffee as the "product"
+  x.fillStyle = "rgba(60,30,10,.18)"; x.beginPath(); x.ellipse(600, 1060, 330, 70, 0, 0, 7); x.fill();
+  x.fillStyle = "#ffffff"; x.beginPath(); x.moveTo(370, 560); x.lineTo(830, 560); x.lineTo(780, 1020); x.quadraticCurveTo(600, 1080, 420, 1020); x.closePath(); x.fill();
+  x.lineWidth = 46; x.strokeStyle = "#ffffff"; x.beginPath(); x.arc(850, 760, 95, -1.2, 1.3); x.stroke();
+  x.fillStyle = "#6b3b1f"; x.beginPath(); x.ellipse(600, 562, 230, 40, 0, 0, 7); x.fill();
+  x.fillStyle = "#c58a5a"; x.beginPath(); x.ellipse(600, 560, 120, 18, 0, 0, 7); x.fill();
+  x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 14; x.lineCap = "round";
+  for (const dx of [-70, 0, 70]) { x.beginPath(); x.moveTo(600 + dx, 480); x.bezierCurveTo(640 + dx, 420, 560 + dx, 380, 600 + dx, 320); x.stroke(); }
+  return loadImage(c.toDataURL("image/jpeg", .9));
+}
+
+/* ---------- export ---------- */
+function exportBlob(it) {
+  const [W, H] = dims(it), c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  if (S.format === "jpg") { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); }
+  render(ctx, W, H, it);
+  return new Promise((res) => c.toBlob(res, S.format === "jpg" ? "image/jpeg" : "image/png", .93));
+}
+function saveBlob(blob, name) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const fname = (i) => `post-${String(i + 1).padStart(2, "0")}-${S.template}-${dims(items[i]).join("x")}.${S.format}`;
+$("dlOne").onclick = async () => { if (!items.length) return toast("ยังไม่มีรูป"); await ensureFonts(); saveBlob(await exportBlob(items[active]), fname(active)); toast("ดาวน์โหลดแล้ว"); };
+$("dlAll").onclick = async () => {
+  if (!items.length) return toast("ยังไม่มีรูป");
+  await ensureFonts();
+  for (let i = 0; i < items.length; i++) { saveBlob(await exportBlob(items[i]), fname(i)); await new Promise((r) => setTimeout(r, 400)); }
+  toast(`ดาวน์โหลด ${items.length} รูปแล้ว`);
+};
+
+/* ---------- controls ---------- */
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); }
+for (const id of ["fontHead", "fontBody"]) $(id).innerHTML = FONTS.map((f) => `<option style="font-family:'${f}'">${f}</option>`).join("");
+function syncControls() {
+  document.querySelectorAll("[data-k]").forEach((el) => {
+    const k = el.dataset.k;
+    if (el.type === "checkbox") el.checked = !!S[k]; else el.value = S[k];
+  });
+  document.querySelectorAll("#alignSeg button").forEach((b) => b.classList.toggle("on", b.dataset.align === S.align));
+  document.querySelectorAll("#logoSeg button").forEach((b) => b.classList.toggle("on", b.dataset.pos === S.logoPos));
+  document.querySelectorAll("#posSeg button").forEach((b) => b.classList.toggle("on", b.dataset.tp === S.textPos));
+  document.querySelectorAll("#fmtSeg button").forEach((b) => b.classList.toggle("on", b.dataset.fmt === S.format));
+  outputs();
+}
+function outputs() {
+  $("o_headScale").textContent = Math.round(S.headScale * 100) + "%";
+  $("o_bodyScale").textContent = Math.round(S.bodyScale * 100) + "%";
+  $("o_shadow").textContent = Math.round(S.shadow * 100) + "%";
+  $("o_overlay").textContent = Math.round(S.overlay * 100) + "%";
+  $("o_logoSize").textContent = Math.round(S.logoSize * 100) + "% ของความกว้าง";
+  $("capCount").textContent = S.caption.length + " ตัวอักษร";
+  const it = items[active]; $("o_zoom").textContent = it ? it.zoom.toFixed(2) + "×" : "";
+}
+function syncImgControls() {
+  const it = items[active];
+  document.querySelectorAll("[data-img]").forEach((el) => { el.disabled = !it; el.value = it ? it[el.dataset.img] : 1; });
+  document.querySelectorAll("[data-ov]").forEach((el) => { el.disabled = !it; el.value = it ? it[el.dataset.ov] || "" : ""; });
+  outputs();
+}
+document.querySelectorAll("[data-k]").forEach((el) => el.addEventListener("input", () => {
+  const k = el.dataset.k;
+  S[k] = el.type === "checkbox" ? el.checked : el.type === "range" ? parseFloat(el.value) : el.value;
+  outputs(); schedule(k !== "caption");
+}));
+document.querySelectorAll("[data-img]").forEach((el) => el.addEventListener("input", () => {
+  const it = items[active]; if (!it) return; it[el.dataset.img] = parseFloat(el.value); outputs(); schedule();
+}));
+document.querySelectorAll("[data-ov]").forEach((el) => el.addEventListener("input", () => {
+  const it = items[active]; if (!it) return; it[el.dataset.ov] = el.value; schedule();
+}));
+$("alignSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; S.align = b.dataset.align; syncControls(); schedule(); };
+$("logoSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; S.logoPos = b.dataset.pos; syncControls(); schedule(); };
+$("posSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; S.textPos = b.dataset.tp; if (S.template !== "photo") S.template = "photo"; syncControls(); schedule(); };
+$("fmtSeg").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; S.format = b.dataset.fmt; syncControls(); schedule(false); };
+
+/* selection box + resize handle, drawn on the preview only (never exported) */
+let handle = null;
+function drawSelection(c) {
+  handle = null;
+  const k = $("partSel").value, h = [...hits].reverse().find((q) => q.k === k); if (!h) return;
+  const ctx = c.getContext("2d"), px = c.width / Math.max(1, c.getBoundingClientRect().width); // canvas px per screen px
+  ctx.save();
+  ctx.lineWidth = 2 * px; ctx.setLineDash([7 * px, 5 * px]); ctx.strokeStyle = "#ffffff"; ctx.strokeRect(h.x, h.y, h.w, h.h);
+  ctx.lineDashOffset = 6 * px; ctx.strokeStyle = "#2f4bd8"; ctx.strokeRect(h.x, h.y, h.w, h.h);
+  const hs = 16 * px, hx = h.x + h.w - hs / 2, hy = h.y + h.h - hs / 2;
+  ctx.setLineDash([]); ctx.fillStyle = "#ffffff"; ctx.fillRect(hx, hy, hs, hs); ctx.lineWidth = 2 * px; ctx.strokeStyle = "#2f4bd8"; ctx.strokeRect(hx, hy, hs, hs);
+  ctx.restore();
+  handle = { k, x: hx - 6 * px, y: hy - 6 * px, s: hs + 12 * px, ax: h.ax, ay: h.ay };
+}
+
+/* drag & drop on image (move focus) */
+(() => {
+  const c = $("preview"); let drag = null;
+  const at = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  const hitAt = (e) => { const [x, y] = at(e); for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return h.k; } return null; };
+  const onHandle = (e) => { if (!handle || handle.k === "main") return false; const [x, y] = at(e); return x >= handle.x && x <= handle.x + handle.s && y >= handle.y && y <= handle.y + handle.s; };
+  c.addEventListener("wheel", (e) => {
+    const k = hitAt(e); if (!k || k === "main") return;
+    e.preventDefault(); $("partSel").value = k; setScl(k, sclOf(k) * (e.deltaY < 0 ? 1.05 : 1 / 1.05)); syncPart(); schedule(false);
+  }, { passive: false });
+  c.addEventListener("pointerdown", (e) => {
+    if (onHandle(e)) {
+      const [x, y] = at(e); drag = { resize: handle.k, ax: handle.ax, ay: handle.ay, d0: Math.max(4, Math.hypot(x - handle.ax, y - handle.ay)), s0: sclOf(handle.k) };
+      c.setPointerCapture(e.pointerId); return;
+    }
+    const k = hitAt(e);
+    if (k) { const o = offOf(k); drag = { part: k, x: e.clientX, y: e.clientY, ox: o.x, oy: o.y }; $("partSel").value = k; syncPart(); if (STYLEABLE[k]) { $("styleSel").value = k; syncStyle(); } }
+    else { const it = items[active]; if (!it) return; drag = { x: e.clientX, y: e.clientY, fx: it.fx, fy: it.fy }; }
+    c.setPointerCapture(e.pointerId); c.style.cursor = "grabbing";
+  });
+  c.addEventListener("pointermove", (e) => {
+    if (!drag) { c.style.cursor = onHandle(e) ? "nwse-resize" : hitAt(e) ? "move" : "grab"; return; }
+    const r = c.getBoundingClientRect();
+    if (drag.resize) { const [x, y] = at(e); setScl(drag.resize, drag.s0 * Math.hypot(x - drag.ax, y - drag.ay) / drag.d0); syncPart(); schedule(false); return; }
+    if (drag.part) { setOff(drag.part, drag.ox + (e.clientX - drag.x) / r.width, drag.oy + (e.clientY - drag.y) / r.height); syncPart(); schedule(false); return; }
+    const it = items[active];
+    it.fx = Math.min(1, Math.max(0, drag.fx - (e.clientX - drag.x) / r.width * 1.5));
+    it.fy = Math.min(1, Math.max(0, drag.fy - (e.clientY - drag.y) / r.height * 1.5));
+    syncImgControls(); schedule(false);
+  });
+  const end = () => { if (drag) { drag = null; c.style.cursor = "grab"; schedule(); } };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end); c.style.cursor = "grab"; c.style.touchAction = "none";
+})();
+
+/* text style controls */
+$("styleSel").innerHTML = Object.entries(STYLEABLE).map(([k, n]) => `<option value="${k}">${n}</option>`).join("");
+function setSty(patch) { const k = $("styleSel").value; S.sty = { ...(S.sty || {}), [k]: { ...styOf(k), ...patch } }; syncStyle(); schedule(); }
+function syncStyle() {
+  const k = $("styleSel").value, st = styOf(k);
+  const defStroke = k === "sticker" ? 9.5 : 0, defShadow = k === "sticker" ? .7 : (S.shadow || 0);
+  $("stColor").value = st.color || (k === "sticker" ? S.stickerColor : S.textColor);
+  $("stWeight").value = st.weight || "";
+  $("stStrokeW").value = st.strokeW ?? defStroke; $("o_stStrokeW").textContent = (+$("stStrokeW").value ? $("stStrokeW").value + " px" : "ไม่มี");
+  $("stStrokeColor").value = st.strokeColor || (k === "sticker" ? "#ffffff" : "#000000");
+  $("stShadow").value = st.shadow ?? defShadow; $("o_stShadow").textContent = Math.round($("stShadow").value * 100) + "%";
+  $("stBgColor").value = st.bgColor || "#000000";
+  $("stBgAlpha").value = st.bgAlpha ?? .45; $("o_stBgAlpha").textContent = Math.round($("stBgAlpha").value * 100) + "%";
+  document.querySelectorAll("#stItalic button").forEach((b) => b.classList.toggle("on", b.dataset.v === (st.italic || "")));
+  document.querySelectorAll("#stBg button").forEach((b) => b.classList.toggle("on", b.dataset.v === (st.bg || "none")));
+}
+$("styleSel").onchange = () => { if ($("partSel").querySelector(`option[value="${$("styleSel").value}"]`)) { $("partSel").value = $("styleSel").value; syncPart(); } syncStyle(); schedule(false); };
+$("stColor").addEventListener("input", (e) => setSty({ color: e.target.value }));
+$("stWeight").addEventListener("input", (e) => setSty({ weight: e.target.value }));
+$("stStrokeW").addEventListener("input", (e) => setSty({ strokeW: parseFloat(e.target.value) }));
+$("stStrokeColor").addEventListener("input", (e) => setSty({ strokeColor: e.target.value, strokeW: parseFloat($("stStrokeW").value) || 3 }));
+$("stShadow").addEventListener("input", (e) => setSty({ shadow: parseFloat(e.target.value) }));
+$("stBgColor").addEventListener("input", (e) => setSty({ bgColor: e.target.value, bg: (styOf($("styleSel").value).bg && styOf($("styleSel").value).bg !== "none") ? styOf($("styleSel").value).bg : "solid" }));
+$("stBgAlpha").addEventListener("input", (e) => setSty({ bgAlpha: parseFloat(e.target.value), bg: "glass" }));
+$("stItalic").onclick = (e) => { const b = e.target.closest("button"); if (b) setSty({ italic: b.dataset.v }); };
+$("stBg").onclick = (e) => { const b = e.target.closest("button"); if (b) setSty({ bg: b.dataset.v }); };
+$("stReset").onclick = () => { const k = $("styleSel").value, n = { ...(S.sty || {}) }; delete n[k]; S.sty = n; syncStyle(); schedule(); };
+$("stCopy").onclick = () => { const st = styOf($("styleSel").value); const n = {}; for (const k of Object.keys(STYLEABLE)) n[k] = { ...st }; S.sty = n; syncStyle(); schedule(); toast("ใช้สไตล์นี้กับทุกส่วนแล้ว"); };
+
+/* overlay image layers */
+const selLayer = () => { const v = $("partSel").value; return v.startsWith("L:") ? (S.layers || []).find((L) => "L:" + L.id === v) : null; };
+async function loadLayers() {
+  const m = {};
+  for (const L of S.layers || []) { try { m[L.id] = layerImgs[L.id] && layerImgs[L.id].src === L.src ? layerImgs[L.id] : await loadImage(L.src); } catch {} }
+  layerImgs = m;
+}
+function updLayer(id, patch) { S.layers = (S.layers || []).map((L) => L.id === id ? { ...L, ...patch } : L); }
+function syncLayers() {
+  const cur = selLayer();
+  $("layerList").innerHTML = "";
+  (S.layers || []).forEach((L, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.title = "รูปซ้อน " + (i + 1); b.className = cur && cur.id === L.id ? "on" : "";
+    const im = document.createElement("img"); im.src = L.src; im.alt = "รูปซ้อน " + (i + 1); b.append(im);
+    b.onclick = () => { $("partSel").value = "L:" + L.id; syncPart(); syncLayers(); schedule(false); };
+    $("layerList").append(b);
+  });
+  $("layerCtl").hidden = !cur;
+  if (cur) {
+    $("lRot").value = cur.rot || 0; $("o_lRot").textContent = (cur.rot || 0) + "°";
+    $("lOp").value = cur.opacity ?? 1; $("o_lOp").textContent = Math.round((cur.opacity ?? 1) * 100) + "%";
+    $("lFlip").checked = !!cur.flip;
+    document.querySelectorAll("#lBehind button").forEach((b) => b.classList.toggle("on", b.dataset.v === (cur.behind ? "1" : "0")));
+  }
+}
+async function afterLayersChange(selId) { await loadLayers(); refreshParts(selId ? "L:" + selId : undefined); syncPart(); syncLayers(); schedule(); }
+$("layerAdd").onclick = () => $("layerFile").click();
+$("layerFile").onchange = async (e) => {
+  const fs = Array.from(e.target.files); e.target.value = ""; let last = null;
+  for (const f of fs) {
+    try {
+      const im = await loadImage(URL.createObjectURL(f)); const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      last = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      S.layers = [...(S.layers || []), { id: last, src: c.toDataURL("image/png"), rot: 0, opacity: 1, flip: false, behind: false }];
+    } catch { toast("เปิดไฟล์ " + f.name + " ไม่ได้"); }
+  }
+  if (last) { await afterLayersChange(last); toast(`เพิ่มรูปซ้อน ${fs.length} รูปแล้ว`); }
+};
+$("lRot").addEventListener("input", (e) => { const L = selLayer(); if (!L) return; updLayer(L.id, { rot: parseInt(e.target.value, 10) }); syncLayers(); schedule(); });
+$("lOp").addEventListener("input", (e) => { const L = selLayer(); if (!L) return; updLayer(L.id, { opacity: parseFloat(e.target.value) }); syncLayers(); schedule(); });
+$("lFlip").addEventListener("input", (e) => { const L = selLayer(); if (!L) return; updLayer(L.id, { flip: e.target.checked }); schedule(); });
+$("lBehind").onclick = (e) => { const b = e.target.closest("button"), L = selLayer(); if (!b || !L) return; updLayer(L.id, { behind: b.dataset.v === "1" }); syncLayers(); schedule(); };
+$("lUp").onclick = () => { const L = selLayer(); if (!L) return; const a = [...S.layers], i = a.findIndex((q) => q.id === L.id); if (i < a.length - 1) { [a[i], a[i + 1]] = [a[i + 1], a[i]]; S.layers = a; } afterLayersChange(L.id); };
+$("lDup").onclick = () => {
+  const L = selLayer(); if (!L) return; const id = Date.now().toString(36) + "d";
+  S.layers = [...S.layers, { ...L, id }]; const o = offOf("L:" + L.id); setOff("L:" + id, o.x + .04, o.y + .04); setScl("L:" + id, sclOf("L:" + L.id));
+  afterLayersChange(id);
+};
+function deleteLayer() {
+  const L = selLayer(); if (!L) return;
+  S.layers = S.layers.filter((q) => q.id !== L.id);
+  const off = { ...(S.off || {}) }, scl = { ...(S.scl || {}) }; delete off["L:" + L.id]; delete scl["L:" + L.id]; S.off = off; S.scl = scl;
+  refreshParts("head"); afterLayersChange(); toast("ลบรูปซ้อนแล้ว");
+}
+$("lDel").onclick = deleteLayer;
+document.addEventListener("keydown", (e) => { if ((e.key === "Delete" || e.key === "Backspace") && document.activeElement === $("preview")) { e.preventDefault(); deleteLayer(); } });
+
+/* position controls */
+function refreshParts(sel) {
+  const cur = sel || $("partSel").value;
+  const opts = Object.entries(PARTS).concat((S.layers || []).map((L, i) => ["L:" + L.id, "รูปซ้อน " + (i + 1)]));
+  $("partSel").innerHTML = opts.map(([k, n]) => `<option value="${k}">${n}</option>`).join("");
+  if (opts.some(([k]) => k === cur)) $("partSel").value = cur;
+}
+refreshParts("head");
+function syncPart() {
+  const o = offOf($("partSel").value);
+  $("partX").value = o.x; $("partY").value = o.y;
+  $("o_px").textContent = (o.x > 0 ? "+" : "") + Math.round(o.x * 100) + "%";
+  $("o_py").textContent = (o.y > 0 ? "+" : "") + Math.round(o.y * 100) + "%";
+  if (typeof syncLayers === "function" && $("layerList")) syncLayers();
+  const k = $("partSel").value; $("partS").disabled = k === "main"; $("partS").value = sclOf(k);
+  $("o_ps").textContent = k === "main" ? "ปรับทีละส่วน" : Math.round(sclOf(k) * 100) + "%";
+}
+$("partSel").onchange = () => { syncPart(); schedule(false); };
+$("partS").addEventListener("input", () => { setScl($("partSel").value, parseFloat($("partS").value)); syncPart(); schedule(); });
+for (const id of ["partX", "partY"]) $(id).addEventListener("input", () => { setOff($("partSel").value, parseFloat($("partX").value), parseFloat($("partY").value)); syncPart(); schedule(); });
+$("partReset").onclick = () => { const k = $("partSel").value; setOff(k, 0, 0); setScl(k, 1); syncPart(); schedule(); };
+$("partResetAll").onclick = () => { S.off = {}; S.scl = {}; syncPart(); schedule(); toast("คืนตำแหน่งและขนาดทั้งหมดแล้ว"); };
+document.addEventListener("keydown", (e) => { // arrow keys nudge the selected part while the preview has focus
+  if (document.activeElement !== $("preview") || !e.key.startsWith("Arrow")) return;
+  e.preventDefault(); const k = $("partSel").value, o = offOf(k), st = e.shiftKey ? .02 : .004;
+  setOff(k, o.x + (e.key === "ArrowLeft" ? -st : e.key === "ArrowRight" ? st : 0), o.y + (e.key === "ArrowUp" ? -st : e.key === "ArrowDown" ? st : 0));
+  syncPart(); schedule();
+});
+$("preview").tabIndex = 0;
+
+/* files */
+const drop = $("drop");
+drop.onclick = () => $("file").click();
+drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } };
+$("file").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+let dragDepth = 0;
+window.addEventListener("dragenter", (e) => { if (e.dataTransfer?.types?.includes("Files")) { dragDepth++; document.body.classList.add("dragging"); } });
+window.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove("dragging"); } });
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging"); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
+window.addEventListener("paste", (e) => {
+  const fs = Array.from(e.clipboardData?.items || []).filter((i) => i.type.startsWith("image/")).map((i) => i.getAsFile());
+  if (fs.length) addFiles(fs);
+});
+
+/* logo */
+async function setLogo(dataUrl) { S.logo = dataUrl; logoImg = dataUrl ? await loadImage(dataUrl) : null; schedule(); }
+$("logoBtn").onclick = () => $("logoFile").click();
+$("logoClear").onclick = () => setLogo(null);
+$("logoFile").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = async () => { // downscale big logos so presets stay small
+    const im = await loadImage(fr.result); const k = Math.min(1, 800 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); setLogo(c.toDataURL("image/png"));
+  };
+  fr.readAsDataURL(f); e.target.value = "";
+};
+
+/* caption */
+$("copyCap").onclick = async () => {
+  try { await navigator.clipboard.writeText(S.caption); toast("คัดลอกแคปชั่นแล้ว"); }
+  catch { $("caption").select(); toast("เลือกข้อความแล้ว กด ⌘C เพื่อคัดลอก"); }
+};
+
+/* presets */
+const presets = () => store.get("pp.presets") || {};
+function fillPresets(sel) {
+  const p = presets(), names = Object.keys(p);
+  $("presetSel").innerHTML = names.length ? names.map((n) => `<option>${n.replace(/</g, "&lt;")}</option>`).join("") : `<option value="">ยังไม่มีชุดที่บันทึก</option>`;
+  if (sel) $("presetSel").value = sel;
+}
+async function applyPreset(p) { Object.assign(S, DEFAULTS, p); syncControls(); await loadLayers(); refreshParts(); syncPart(); syncStyle(); await loadPartners(); await setLogo(S.logo); }
+async function loadPartners() {
+  partnerImgs = [];
+  for (const d of S.partners || []) { try { partnerImgs.push(await loadImage(d)); } catch {} }
+  $("partnerCount").textContent = partnerImgs.length ? `มีโลโก้พาร์ทเนอร์ ${partnerImgs.length} อัน (เรียงตามลำดับที่เพิ่ม)` : "ยังไม่มีโลโก้พาร์ทเนอร์ แถบล่างจะซ่อนไว้";
+}
+$("partnerBtn").onclick = () => $("partnerFile").click();
+$("partnerClear").onclick = async () => { S.partners = []; await loadPartners(); schedule(); };
+$("partnerFile").onchange = async (e) => {
+  const fs = Array.from(e.target.files); e.target.value = "";
+  for (const f of fs) {
+    try {
+      const im = await loadImage(URL.createObjectURL(f)); const k = Math.min(1, 240 / im.naturalHeight);
+      const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); S.partners = [...(S.partners || []), c.toDataURL("image/png")];
+    } catch { toast("เปิดไฟล์ " + f.name + " ไม่ได้"); }
+  }
+  await loadPartners(); schedule();
+};
+$("presetSave").onclick = () => {
+  const name = $("presetName").value.trim() || `ชุด ${new Date().toLocaleString("th-TH")}`;
+  const p = presets(); p[name] = Object.fromEntries(SAVE_KEYS.map((k) => [k, S[k]]));
+  if (store.set("pp.presets", p)) { fillPresets(name); $("presetName").value = ""; toast("บันทึกชุด \"" + name + "\" แล้ว"); }
+  else toast("บันทึกไม่ได้ (พื้นที่เบราว์เซอร์เต็ม หรือถูกปิดไว้) ลองส่งออกเป็นไฟล์ .json แทน");
+};
+$("presetLoad").onclick = () => { const p = presets()[$("presetSel").value]; if (p) { applyPreset(p); toast("ใช้ชุด \"" + $("presetSel").value + "\" แล้ว"); } };
+$("presetDel").onclick = () => {
+  const n = $("presetSel").value, p = presets(); if (!p[n]) return;
+  const btn = $("presetDel");
+  if (btn.dataset.armed !== n) { btn.dataset.armed = n; btn.textContent = "กดอีกครั้งเพื่อลบ"; setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "ลบชุดนี้"; }, 3000); return; }
+  delete p[n]; store.set("pp.presets", p); btn.dataset.armed = ""; btn.textContent = "ลบชุดนี้"; fillPresets(); toast("ลบชุด \"" + n + "\" แล้ว");
+};
+$("exportJson").onclick = () => {
+  const data = { app: "pattern-post", style: Object.fromEntries(SAVE_KEYS.map((k) => [k, S[k]])) };
+  saveBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), "brand-style.json");
+};
+$("importJson").onclick = () => $("jsonFile").click();
+$("jsonFile").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = "";
+  try { const d = JSON.parse(await f.text()); const st = d.style || d; const clean = {}; for (const k of SAVE_KEYS) if (k in st) clean[k] = st[k]; await applyPreset(clean); toast("นำเข้าสไตล์แล้ว"); }
+  catch { toast("ไฟล์นี้ไม่ใช่ไฟล์สไตล์ของ Pattern Post"); }
+};
+
+/* boot */
+(async () => {
+  syncControls(); fillPresets();
+  if (S.logo) { try { logoImg = await loadImage(S.logo); } catch { S.logo = null; } }
+  await loadPartners(); await loadLayers(); refreshParts("head"); syncPart(); syncStyle();
+  try { items.push({ name: "ตัวอย่าง", img: await sampleImage(), zoom: 1, fx: .5, fy: .5, headline: "", sub: "", badge: "", sample: true }); } catch {}
+  syncImgControls(); schedule();
+  document.fonts?.ready?.then(() => schedule());
+})();
+})();
+</script>
+</body>
+</html>
