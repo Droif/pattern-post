@@ -317,6 +317,12 @@ body[data-layout="mobile"][data-forced="mobile"].wide .dlbar { max-width: 440px;
           <label class="f"><span>หมุน <output id="o_lRot"></output></span><input type="range" id="lRot" min="-180" max="180" step="1"></label>
           <label class="f"><span>ความทึบ <output id="o_lOp"></output></span><input type="range" id="lOp" min="0.1" max="1" step="0.05"></label>
           <label class="check"><input type="checkbox" id="lFlip"> พลิกซ้าย–ขวา</label>
+          <p class="hint" id="lSolidNote" style="color:var(--danger)" hidden>รูปนี้ไม่มีพื้นโปร่งจริง (ลายตารางหมากรุกในไฟล์เป็นแค่ภาพ) กด "ลบพื้นหลัง" เพื่อตัดออก</p>
+          <label class="f"><span>ความแรงในการลบพื้นหลัง <output id="o_lTol"></output></span><input type="range" id="lTol" min="8" max="120" step="1" value="40"></label>
+          <div class="row">
+            <button class="btn small primary" type="button" id="lRemoveBg">ลบพื้นหลัง</button>
+            <button class="btn small" type="button" id="lRestore">คืนรูปเดิม</button>
+          </div>
           <div><span class="hint">ลำดับชั้น</span>
             <div class="seg" id="lBehind" style="margin-top:5px">
               <button type="button" data-v="0">อยู่หน้าข้อความ</button><button type="button" data-v="1">อยู่หลังข้อความ</button>
@@ -994,8 +1000,16 @@ async function drawThumbs() {
 /* ---------- images in ---------- */
 function loadImage(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
 async function addFiles(files) {
-  const list = Array.from(files).filter((f) => f.type.startsWith("image/"));
+  let list = Array.from(files).filter((f) => f.type.startsWith("image/"));
   if (!list.length) return;
+  // a see-through PNG makes no sense as the photo: treat it as an overlay layer
+  const overlays = [];
+  for (const f of list) if (/png|webp|gif/.test(f.type)) { try { if (hasAlpha(await loadImage(URL.createObjectURL(f)))) overlays.push(f); } catch {} }
+  if (overlays.length) {
+    await addLayerFiles(overlays, true); list = list.filter((f) => !overlays.includes(f));
+    toast(`เพิ่ม ${overlays.length} รูปพื้นโปร่งเป็นรูปซ้อนแล้ว`);
+    if (!list.length) return;
+  }
   items = items.filter((i) => !i.sample);
   const start = items.length;
   for (const f of list) {
@@ -1190,24 +1204,81 @@ function syncLayers() {
     $("lRot").value = cur.rot || 0; $("o_lRot").textContent = (cur.rot || 0) + "°";
     $("lOp").value = cur.opacity ?? 1; $("o_lOp").textContent = Math.round((cur.opacity ?? 1) * 100) + "%";
     $("lFlip").checked = !!cur.flip;
+    $("lSolidNote").hidden = !cur.solid; $("lRestore").disabled = !cur.orig; $("o_lTol").textContent = $("lTol").value;
     document.querySelectorAll("#lBehind button").forEach((b) => b.classList.toggle("on", b.dataset.v === (cur.behind ? "1" : "0")));
   }
 }
 async function afterLayersChange(selId) { await loadLayers(); refreshParts(selId ? "L:" + selId : undefined); syncPart(); syncLayers(); schedule(); }
 $("layerAdd").onclick = () => $("layerFile").click();
-$("layerFile").onchange = async (e) => {
-  const fs = Array.from(e.target.files); e.target.value = ""; let last = null;
-  for (const f of fs) {
+/* true when the image has real see-through pixels (many "PNG" downloads have a fake checkerboard baked in) */
+function hasAlpha(im) {
+  const k = Math.min(1, 240 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+  const x = c.getContext("2d"); x.drawImage(im, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 245) n++;
+  return n > d.length / 4 * .01;
+}
+async function addLayerFiles(files, quiet) {
+  let last = null, solid = 0;
+  for (const f of files) {
     try {
       const im = await loadImage(URL.createObjectURL(f)); const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
       const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      const transparent = hasAlpha(im); if (!transparent) solid++;
       last = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      S.layers = [...(S.layers || []), { id: last, src: c.toDataURL("image/png"), rot: 0, opacity: 1, flip: false, behind: false }];
+      S.layers = [...(S.layers || []), { id: last, src: c.toDataURL("image/png"), rot: 0, opacity: 1, flip: false, behind: false, solid: !transparent }];
     } catch { toast("เปิดไฟล์ " + f.name + " ไม่ได้"); }
   }
-  if (last) { await afterLayersChange(last); toast(`เพิ่มรูปซ้อน ${fs.length} รูปแล้ว`); }
+  if (!last) return;
+  await afterLayersChange(last);
+  if (solid) toast(solid === 1 && files.length === 1 ? "รูปนี้ไม่มีพื้นโปร่งจริง กด \"ลบพื้นหลัง\" ในหัวข้อรูปซ้อนได้" : `${solid} รูปไม่มีพื้นโปร่งจริง เลือกแล้วกด "ลบพื้นหลัง" ได้`);
+  else if (!quiet) toast(`เพิ่มรูปซ้อน ${files.length} รูปแล้ว`);
+}
+$("layerFile").onchange = (e) => { const fs = Array.from(e.target.files); e.target.value = ""; addLayerFiles(fs); };
+
+/* remove a plain or checkerboard background: flood-fill from the edges through colours close to the edge colours */
+async function removeBg(L, tol) {
+  const im = await loadImage(L.orig || L.src), w = im.naturalWidth, h = im.naturalHeight;
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.drawImage(im, 0, 0);
+  const id = x.getImageData(0, 0, w, h), d = id.data;
+  // edge palette: the most common quantised colours along the border
+  const bins = new Map(), border = [];
+  for (let i = 0; i < w; i++) border.push(i, (h - 1) * w + i);
+  for (let j = 0; j < h; j++) border.push(j * w, j * w + w - 1);
+  for (const p of border) { const q = p * 4; if (d[q + 3] < 20) continue; const key = (d[q] >> 4) << 8 | (d[q + 1] >> 4) << 4 | (d[q + 2] >> 4); const b = bins.get(key) || { n: 0, r: 0, g: 0, b: 0 }; b.n++; b.r += d[q]; b.g += d[q + 1]; b.b += d[q + 2]; bins.set(key, b); }
+  const pal = [...bins.values()].sort((a, b) => b.n - a.n).filter((b, i) => i < 4 && b.n > border.length * .04).map((b) => [b.r / b.n, b.g / b.n, b.b / b.n]);
+  if (!pal.length) return false;
+  const dist = (q) => { let m = 1e9; for (const [r, g, b] of pal) { const v = Math.max(Math.abs(d[q] - r), Math.abs(d[q + 1] - g), Math.abs(d[q + 2] - b)); if (v < m) m = v; } return m; };
+  const seen = new Uint8Array(w * h), queue = new Int32Array(w * h); let head = 0, tail = 0;
+  for (const p of border) if (!seen[p] && dist(p * 4) <= tol) { seen[p] = 1; queue[tail++] = p; }
+  while (head < tail) {
+    const p = queue[head++], px = p % w;
+    d[p * 4 + 3] = 0;
+    const nb = [px > 0 ? p - 1 : -1, px < w - 1 ? p + 1 : -1, p - w, p + w];
+    for (const n of nb) if (n >= 0 && n < w * h && !seen[n]) { seen[n] = 1; if (dist(n * 4) <= tol) queue[tail++] = n; }
+  }
+  // soften the cut edge: pixels touching the removed area fade by how close they are to the background
+  for (let p = 0; p < w * h; p++) {
+    if (seen[p] && d[p * 4 + 3] === 0) continue;
+    const px = p % w; const t = (px > 0 && d[(p - 1) * 4 + 3] === 0 && seen[p - 1]) || (px < w - 1 && d[(p + 1) * 4 + 3] === 0 && seen[p + 1]) || (p >= w && d[(p - w) * 4 + 3] === 0 && seen[p - w]) || (p < w * (h - 1) && d[(p + w) * 4 + 3] === 0 && seen[p + w]);
+    if (t) { const v = dist(p * 4); if (v < tol * 2.2) d[p * 4 + 3] = Math.min(d[p * 4 + 3], Math.round(255 * (v - tol) / (tol * 1.2))); }
+  }
+  x.putImageData(id, 0, 0);
+  updLayer(L.id, { orig: L.orig || L.src, src: c.toDataURL("image/png"), solid: false });
+  return tail > 0;
+}
+$("lTol").addEventListener("input", () => { $("o_lTol").textContent = $("lTol").value; });
+$("lRemoveBg").onclick = async () => {
+  const L = selLayer(); if (!L) return;
+  $("lRemoveBg").disabled = true; $("lRemoveBg").textContent = "กำลังลบ...";
+  try { const ok = await removeBg(L, parseInt($("lTol").value, 10)); toast(ok ? "ลบพื้นหลังแล้ว ถ้ายังเหลือขอบ เพิ่มความแรงแล้วกดอีกครั้ง" : "หาพื้นหลังจากขอบรูปไม่เจอ"); }
+  catch { toast("ลบพื้นหลังไม่สำเร็จ"); }
+  $("lRemoveBg").disabled = false; $("lRemoveBg").textContent = "ลบพื้นหลัง";
+  afterLayersChange(L.id);
 };
+$("lRestore").onclick = () => { const L = selLayer(); if (!L || !L.orig) return; updLayer(L.id, { src: L.orig, orig: undefined, solid: true }); afterLayersChange(L.id); };
 $("lRot").addEventListener("input", (e) => { const L = selLayer(); if (!L) return; updLayer(L.id, { rot: parseInt(e.target.value, 10) }); syncLayers(); schedule(); });
 $("lOp").addEventListener("input", (e) => { const L = selLayer(); if (!L) return; updLayer(L.id, { opacity: parseFloat(e.target.value) }); syncLayers(); schedule(); });
 $("lFlip").addEventListener("input", (e) => { const L = selLayer(); if (!L) return; updLayer(L.id, { flip: e.target.checked }); schedule(); });
