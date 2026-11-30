@@ -59,6 +59,7 @@ header.top .spacer { flex: 1; }
 }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; border-color: var(--line); }
 .btn.small { padding: 7px 10px; font-size: 13px; }
 .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 main {
@@ -467,6 +468,11 @@ body[data-layout="mobile"][data-forced="mobile"].wide .dlbar { max-width: 440px;
       </div>
     </div>
     <canvas id="preview" width="1080" height="1350"></canvas>
+    <div class="toolbar">
+      <button class="btn" id="undoBtn" type="button" title="ย้อนกลับ (⌘Z / Ctrl+Z)" disabled>↶ ย้อนกลับ</button>
+      <button class="btn" id="redoBtn" type="button" title="ทำซ้ำ (⇧⌘Z / Ctrl+Y)" disabled>↷ ทำซ้ำ</button>
+      <span class="meta" id="histMeta"></span>
+    </div>
     <div class="strip" id="strip"></div>
   </section>
 </main>
@@ -1028,6 +1034,7 @@ function schedule(thumbs = true) {
   });
   if (thumbs) { clearTimeout(thumbT); thumbT = setTimeout(drawThumbs, 250); }
   store.set("pp.draft5", Object.fromEntries(SAVE_KEYS.map((k) => [k, S[k]])));
+  recordSoon();
 }
 function smallCanvas(h, it, tpl) {
   const [W, H] = dims(it), k = h / H, c = document.createElement("canvas");
@@ -1356,6 +1363,48 @@ function deleteLayer() {
 $("lDel").onclick = deleteLayer;
 document.addEventListener("keydown", (e) => { if ((e.key === "Delete" || e.key === "Backspace") && document.activeElement === $("preview")) { e.preventDefault(); hideSelected(); } });
 
+/* undo / redo: snapshots taken ~0.4s after the last change, so one drag or one typing burst = one step.
+   Settings are updated immutably (new objects for off/scl/sty/layers/hide), so a shallow copy is a safe snapshot. */
+let hist = [], hIdx = -1, histT = 0, restoring = false;
+const snap = () => ({ S: { ...S }, active, items: items.map((it) => ({ ref: it, zoom: it.zoom, fx: it.fx, fy: it.fy, headline: it.headline, sub: it.sub, badge: it.badge })) });
+function sameSnap(a, b) {
+  if (!a || !b || a.active !== b.active || a.items.length !== b.items.length) return false;
+  for (const k of Object.keys(a.S)) if (a.S[k] !== b.S[k]) return false;
+  return a.items.every((x, i) => { const y = b.items[i]; return x.ref === y.ref && x.zoom === y.zoom && x.fx === y.fx && x.fy === y.fy && x.headline === y.headline && x.sub === y.sub && x.badge === y.badge; });
+}
+function record() {
+  const sn = snap(); if (sameSnap(sn, hist[hIdx])) return;
+  hist = hist.slice(0, hIdx + 1); hist.push(sn); if (hist.length > 80) hist.shift(); hIdx = hist.length - 1; histUI();
+}
+function recordSoon() { if (restoring) return; clearTimeout(histT); histT = setTimeout(record, 400); }
+function histUI() {
+  $("undoBtn").disabled = hIdx <= 0; $("redoBtn").disabled = hIdx >= hist.length - 1;
+  $("histMeta").textContent = hIdx > 0 ? `${hIdx} ขั้นตอน` : "";
+}
+async function restore(sn) {
+  restoring = true; clearTimeout(histT);
+  const prevLogo = S.logo, prevPartners = S.partners;
+  S = { ...sn.S };
+  items = sn.items.map((r) => Object.assign(r.ref, { zoom: r.zoom, fx: r.fx, fy: r.fy, headline: r.headline, sub: r.sub, badge: r.badge }));
+  active = Math.min(sn.active, Math.max(0, items.length - 1));
+  if (S.logo !== prevLogo) { try { logoImg = S.logo ? await loadImage(S.logo) : null; } catch { logoImg = null; } }
+  if (S.partners !== prevPartners) await loadPartners();
+  await loadLayers(); refreshParts();
+  syncControls(); syncPart(); syncStyle(); syncImgControls(); syncLayers();
+  schedule(); histUI();
+  setTimeout(() => { restoring = false; }, 500);
+}
+async function undo() { clearTimeout(histT); record(); if (hIdx <= 0) return; hIdx--; await restore(hist[hIdx]); toast("ย้อนกลับแล้ว"); }
+async function redo() { if (hIdx >= hist.length - 1) return; hIdx++; await restore(hist[hIdx]); toast("ทำซ้ำแล้ว"); }
+$("undoBtn").onclick = undo; $("redoBtn").onclick = redo;
+document.addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") && document.activeElement.type !== "range" && document.activeElement.type !== "checkbox";
+  if (typing || !(e.metaKey || e.ctrlKey)) return;
+  const k = e.key.toLowerCase();
+  if (k === "z" && !e.shiftKey) { e.preventDefault(); undo(); }
+  else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); redo(); }
+});
+
 /* position controls */
 function refreshParts(sel) {
   const cur = sel || $("partSel").value;
@@ -1489,6 +1538,7 @@ $("jsonFile").onchange = async (e) => {
   try { items.push({ name: "ตัวอย่าง", img: await sampleImage(), zoom: 1, fx: .5, fy: .5, headline: "", sub: "", badge: "", sample: true }); } catch {}
   syncImgControls(); schedule();
   document.fonts?.ready?.then(() => schedule());
+  setTimeout(() => { hist = []; hIdx = -1; record(); }, 900); // starting point for undo
 })();
 })();
 </script>
