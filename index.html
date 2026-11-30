@@ -283,7 +283,7 @@ section.stage {
       <div class="sec">
         <button class="btn small primary" type="button" id="layerAdd">+ เพิ่มรูปซ้อน</button>
         <input type="file" id="layerFile" accept="image/*" multiple hidden>
-        <p class="hint">ใช้ PNG พื้นใสจะได้ภาพตัดขอบสวย · เพิ่มแล้วลากย้าย ลากมุมเพื่อย่อขยาย หรือหมุนล้อเมาส์บนภาพได้เลย · กด Delete เพื่อลบรูปที่เลือก</p>
+        <p class="hint">ใช้ PNG พื้นใสจะได้ภาพตัดขอบสวย · เพิ่มแล้วลากย้าย ลากมุมเพื่อย่อขยาย หรือ ⌘/Ctrl + ล้อเมาส์บนภาพได้เลย · กด Delete เพื่อลบรูปที่เลือก</p>
         <div class="layers" id="layerList"></div>
         <div class="sec" id="layerCtl" hidden>
           <label class="f"><span>หมุน <output id="o_lRot"></output></span><input type="range" id="lRot" min="-180" max="180" step="1"></label>
@@ -359,7 +359,7 @@ section.stage {
     <details open>
       <summary>ตำแหน่งและขนาด</summary>
       <div class="sec">
-        <p class="hint">คลิกข้อความ โลโก้ หรือป้ายบนภาพเพื่อเลือก · ลากเพื่อย้าย · ลากจุดสี่เหลี่ยมมุมขวาล่างหรือหมุนล้อเมาส์เพื่อย่อ/ขยาย · ลากที่ว่างเพื่อเลื่อนรูป</p>
+        <p class="hint">คลิกข้อความ โลโก้ หรือป้ายบนภาพเพื่อเลือก · ลากเพื่อย้าย · ลากจุดสี่เหลี่ยมมุมขวาล่าง หรือกด ⌘/Ctrl ค้างแล้วหมุนล้อเมาส์ (หรือถ่างนิ้วบนแทร็กแพด) เพื่อย่อ/ขยาย · ลากที่ว่างเพื่อเลื่อนรูป</p>
         <label class="f"><span>ส่วนที่จะปรับ</span><select id="partSel"></select></label>
         <label class="f"><span>ซ้าย – ขวา <output id="o_px"></output></span><input type="range" id="partX" min="-0.6" max="0.6" step="0.005"></label>
         <label class="f"><span>บน – ล่าง <output id="o_py"></output></span><input type="range" id="partY" min="-0.6" max="0.6" step="0.005"></label>
@@ -1062,6 +1062,7 @@ function drawSelection(c) {
   const hitAt = (e) => { const [x, y] = at(e); for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return h.k; } return null; };
   const onHandle = (e) => { if (!handle || handle.k === "main") return false; const [x, y] = at(e); return x >= handle.x && x <= handle.x + handle.s && y >= handle.y && y <= handle.y + handle.s; };
   c.addEventListener("wheel", (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return; // plain wheel keeps scrolling the page; ⌘/Ctrl + wheel or trackpad pinch resizes
     const k = hitAt(e); if (!k || k === "main") return;
     e.preventDefault(); $("partSel").value = k; setScl(k, sclOf(k) * (e.deltaY < 0 ? 1.05 : 1 / 1.05)); syncPart(); schedule(false);
   }, { passive: false });
