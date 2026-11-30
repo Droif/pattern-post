@@ -522,7 +522,7 @@ const TEMPLATES = [
   { id: "sticker", name: "สติกเกอร์" },
 ];
 const DEFAULTS = {
-  size: "auto", template: "poster", textPos: "bottom",
+  size: "1440x1080", template: "poster", textPos: "bottom",
   tabTop1: "", tabTop2: "",
   side1: "พร้อมดูแล", side2: "เรื่องน้ำมัน", sticker1: "เติมน้ำมันถึงที่", sticker2: "Fuel Delivery",
   lead: "เติมน้ำมันถึงที่", partnerLabel: "", partners: [],
@@ -533,12 +533,14 @@ const DEFAULTS = {
     { id: "def-slogan", src: DEFAULT_LAYER_SRC["def-slogan"], w: .33, cx: .78, cy: .42, cyL: .62, shadow: .6, rot: 0, opacity: 1, flip: false, behind: false },
   ],
   stickerColor: "#e3141b", tabColor1: "#8e3e8c", tabColor2: "#c99a1e", bodyItalic: true,
-  headline: "เรือสปีดโบ๊ท\nเรือนำเที่ยว", sub: "ทุกที ทุกท่า\nไม่ต้องเสียเวลามากรอกถังถึงปั๊ม\nไม่ต้องเสียกำลังคน\nเราดูแลจบ รายงานทุกขั้นตอน\nน้ำมันคุณภาพจากคลังแบรนด์",
+  headline: "เติมน้ำมันถึงปั๊ม", sub: "ทุกที ทุกท่า\nไม่ต้องเสียเวลามากรอกถังถึงปั๊ม\nไม่ต้องเสียกำลังคน\nเราดูแลจบ รายงานทุกขั้นตอน\nน้ำมันคุณภาพจากคลังแบรนด์",
   cta: "ทักแชทสั่งเลย", badge: "", footer: "LINE @yourshop · โทร 08x-xxx-xxxx",
   caption: "🔥 โปรเปิดร้าน ลดทั้งร้าน 50%\nเฉพาะ 1–7 ธ.ค. นี้เท่านั้น ส่งฟรีทั่วไทย\n\n📩 ทักแชทสั่งได้เลย\n#โปรโมชั่น #ลดราคา",
   fontHead: "Kanit", fontBody: "Prompt", headWeight: "800", headScale: 1, bodyScale: 1, align: "left",
   primary: "#1f3fbf", accent: "#ffcf2e", textColor: "#ffffff", overlay: 0.55, shadow: 0.5,
-  off: {}, scl: {}, sty: {}, hide: {}, stickerPos: "bl", logo: DEFAULT_LAYER_SRC.logo, logoPos: "tr", logoSize: 0.12, logoPlate: false, format: "png",
+  off: {"logo": {"x": 0.05, "y": -0.076}, "L:def-slogan": {"x": 0.014, "y": -0.229}, "sticker": {"x": 0.711, "y": 0.2669}, "head": {"x": -0.095, "y": 0.207}, "sub": {"x": -0.08, "y": 0.135}, "lead": {"x": -0.042, "y": 0.223}, "side": {"x": -0.007, "y": 0.3373}, "main": {"x": -0.005, "y": 0.2699}},
+  scl: {"L:def-partner": 0.53, "L:def-head": 0.62, "logo": 0.63, "L:def-slogan": 0.72, "head": 0.75, "sticker": 0.56, "sub": 0.71, "lead": 0.75, "side": 0.88},
+  sty: {}, hide: {}, stickerPos: "bl", logo: DEFAULT_LAYER_SRC.logo, logoPos: "tr", logoSize: 0.12, logoPlate: false, format: "png",
 };
 const SAVE_KEYS = Object.keys(DEFAULTS);
 const $ = (id) => document.getElementById(id);
@@ -547,7 +549,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
 };
 
-let S = Object.assign({}, DEFAULTS, store.get("pp.draft5") || {});
+let S = Object.assign({}, DEFAULTS, store.get("pp.draft6") || {});
 if (S.badge === "-50%") S.badge = ""; // old sample badge
 let items = [];      // { name, img, zoom, fx, fy, headline, sub, badge, sample }
 let active = 0;
@@ -764,7 +766,7 @@ function logoBox(W, H, s, pad) {
   const m = pad * .75, p = S.logoPlate ? 14 * s : 0;
   const x = S.logoPos[1] === "l" ? m + p : W - m - p - lw;
   const y = S.logoPos[0] === "t" ? m + p : H - m - p - lh;
-  return { x, y, lw, lh, p, bottom: y + lh / 2 + (lh / 2 + p) * sclOf("logo") + offOf("logo").y * H };
+  return { x, y, lw, lh, p };
 }
 function drawLogo(ctx, W, H, s, pad) {
   const b = logoBox(W, H, s, pad); if (!b) return;
@@ -790,12 +792,13 @@ function renderPoster(ctx, W, H, it, s, pad, useShadow) {
   cover(ctx, it, 0, 0, W, H);
   ctx.textBaseline = "middle"; ctx.lineJoin = "round";
   const t1 = S.tabTop1.trim(), t2 = S.tabTop2.trim();
-  // room taken by images pinned to the top/bottom edge (e.g. the header and partner-logo tabs)
+  // room taken by images pinned to the top/bottom edge (e.g. the header and partner-logo tabs).
+  // Uses their default size only: dragging or resizing a part must never push other parts around.
   let pinTop = 0, pinBottom = H;
   for (const L of S.layers || []) {
     const im = layerImgs[L.id]; if (!im || !L.pin) continue;
-    const k = "L:" + L.id, lh = W * (L.w || .35) * im.naturalHeight / im.naturalWidth * sclOf(k), oy = offOf(k).y * H;
-    if (L.pin === "top") pinTop = Math.max(pinTop, lh + oy); else pinBottom = Math.min(pinBottom, H - lh + oy);
+    const lh = W * (L.w || .35) * im.naturalHeight / im.naturalWidth;
+    if (L.pin === "top") pinTop = Math.max(pinTop, lh); else pinBottom = Math.min(pinBottom, H - lh);
   }
   // top tab
   part(ctx, "tab", W / 2, 0);
@@ -817,7 +820,10 @@ function renderPoster(ctx, W, H, it, s, pad, useShadow) {
   ctx.restore();
   // side note (right)
   const lb = S.logoPos === "tr" ? logoBox(W, H, s, pad) : null;
-  const sy = Math.max(H * .19, pinTop + 56 * s, lb ? lb.bottom + 48 * s : 0);
+  // side note sits below where the logo is by default (default logo size, no drag/resize applied)
+  let logoRef = 0;
+  if (lb) { let lw = W * DEFAULTS.logoSize, lh = lw * logoImg.naturalHeight / logoImg.naturalWidth; if (lh > H * .22) lh = H * .22; logoRef = pad * .75 + lh; }
+  const sy = Math.max(H * .19, pinTop + 56 * s, logoRef ? logoRef + 48 * s : 0);
   part(ctx, "side", W - pad, sy); if (!hid("side")) { useShadow(true); ctx.fillStyle = S.textColor; ctx.textAlign = "right";
   if (S.side1.trim()) { const f = fitSize(S.fontHead, wt("side", 800), 58 * s, S.side1, W * .45, ctx); styledText(ctx, "side", S.side1, W - pad, sy, { fs: f }); }
   if (S.side2.trim()) { const f = fitSize(S.fontBody, wt("side", 700), 30 * s, S.side2, W * .45, ctx); styledText(ctx, "side", S.side2, W - pad, sy + 54 * s, { fs: f }); }
@@ -852,7 +858,7 @@ function renderPoster(ctx, W, H, it, s, pad, useShadow) {
     const fs = fitSize(S.fontHead, wt("sticker", 800), 78 * s, S.sticker1, W * .52, ctx), sw = ctx.measureText(S.sticker1).width;
     const low = S.stickerPos !== "tl", stX = pad * 1.3;
     stY = low ? bottom - pad * .6 - (S.sticker2.trim() ? fs * 1.15 : fs * .55) + Math.sin(.12) * sw * .2 : Math.max(H * .25, pinTop + 130 * s);
-    if (low) stickerTop = stY - fs * .8 - Math.sin(.12) * sw + offOf("sticker").y * H;
+    if (low) stickerTop = stY - fs * .8 - Math.sin(.12) * sw;
     part(ctx, "sticker", stX, stY);
     ctx.save(); ctx.translate(stX, stY); ctx.rotate(-0.12);
     ctx.font = fontStr(S.fontHead, wt("sticker", 800), fs); ctx.textAlign = "left";
@@ -870,20 +876,15 @@ function renderPoster(ctx, W, H, it, s, pad, useShadow) {
   const al = S.align, w = W - pad * 2, ax = al === "center" ? W / 2 : al === "right" ? W - pad : pad;
   const lead = S.lead, head = txt("headline", it), body = txt("sub", it);
   // shrink the block when it would run into the sticker / header (landscape 4:3 mostly)
-  const stickerHigh = S.sticker1.trim() && !hid("sticker") && S.stickerPos === "tl";
-  const topLimit = (stickerHigh ? stY + 110 * s : pinTop + 40 * s) - offOf("main").y * H;
   const mainBottom = Math.min(bottom, stickerTop - 14 * s + pad * .7);
-  let fit = 1, parts, total;
-  for (let pass = 0; pass < 3; pass++) {
-  const hs = 116 * s * S.headScale * fit, bs = 32 * s * S.bodyScale * fit, ls = 36 * s * S.bodyScale * fit;
+  let parts, total;
+  {
+  const hs = 116 * s * S.headScale, bs = 32 * s * S.bodyScale, ls = 36 * s * S.bodyScale;
   parts = [];
   if (lead.trim() && !hid("lead")) { ctx.font = fontStr(S.fontBody, wt("lead", 700), ls); parts.push({ fs: ls, k: "lead", font: ctx.font, lines: wrap(ctx, lead, w), lh: ls * 1.35, gap: 0 }); }
   if (head.trim() && !hid("head")) { ctx.font = fontStr(S.fontHead, wt("head", S.headWeight), hs); parts.push({ fs: hs, k: "head", font: ctx.font, lines: wrap(ctx, head, w), lh: hs * 1.08, gap: 6 * s }); }
   if (body.trim() && !hid("sub")) { ctx.font = fontStr(S.fontBody, wt("sub", 400), bs); parts.push({ fs: bs, k: "sub", font: ctx.font, lines: wrap(ctx, body, w - 30 * s), lh: bs * 1.38, gap: 22 * s, body: true }); }
   total = 0; for (const p of parts) total += p.gap + p.lines.length * p.lh;
-  const avail = mainBottom - pad * .7 - topLimit;
-  if (total <= avail || avail <= 0) break;
-  fit *= Math.max(.55, avail / total);
   }
   let y = mainBottom - pad * .7 - total;
   if (total) hit("main", pad, y, w, total);
@@ -1033,7 +1034,7 @@ function schedule(thumbs = true) {
     $("meta").textContent = `${W}×${H} px · รูป ${items.length ? active + 1 : 0}/${items.length}`;
   });
   if (thumbs) { clearTimeout(thumbT); thumbT = setTimeout(drawThumbs, 250); }
-  store.set("pp.draft5", Object.fromEntries(SAVE_KEYS.map((k) => [k, S[k]])));
+  store.set("pp.draft6", Object.fromEntries(SAVE_KEYS.map((k) => [k, S[k]])));
   recordSoon();
 }
 function smallCanvas(h, it, tpl) {
@@ -1434,8 +1435,10 @@ function hideSelected() {
 }
 $("partHide").onclick = hideSelected;
 $("partUnhide").onclick = () => { S.hide = {}; schedule(); toast("แสดงทุกส่วนแล้ว"); };
-$("partReset").onclick = () => { const k = $("partSel").value; setOff(k, 0, 0); setScl(k, 1); syncPart(); schedule(); };
-$("partResetAll").onclick = () => { S.off = {}; S.scl = {}; syncPart(); schedule(); toast("คืนตำแหน่งและขนาดทั้งหมดแล้ว"); };
+$("partReset").onclick = () => { // back to this part's place/size in the default layout
+  const k = $("partSel").value, o = DEFAULTS.off[k] || { x: 0, y: 0 }; setOff(k, o.x, o.y); setScl(k, DEFAULTS.scl[k] || 1); syncPart(); schedule();
+};
+$("partResetAll").onclick = () => { S.off = { ...DEFAULTS.off }; S.scl = { ...DEFAULTS.scl }; syncPart(); schedule(); toast("คืนตำแหน่งและขนาดทั้งหมดแล้ว"); };
 document.addEventListener("keydown", (e) => { // arrow keys nudge the selected part while the preview has focus
   if (document.activeElement !== $("preview") || !e.key.startsWith("Arrow")) return;
   e.preventDefault(); const k = $("partSel").value, o = offOf(k), st = e.shiftKey ? .02 : .004;
